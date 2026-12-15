@@ -15,6 +15,7 @@
 #include "SPF/Modules/API/EnvironmentApi.hpp"
 #include "SPF/Modules/API/FormattingApi.hpp"
 #include "SPF/Modules/API/GameConsoleApi.hpp"
+#include "SPF/Modules/API/GameSettingsApi.hpp"
 #include "SPF/Modules/API/GameLogApi.hpp"
 #include "SPF/Modules/API/GameWorldApi.hpp"
 #include "SPF/Modules/API/HooksApi.hpp"
@@ -588,6 +589,7 @@ void PluginManager::FillAPIs() {
   API::SoundApi::FillSoundApi(&m_soundAPI);
   API::EconomyApi::FillEconomyApi(&m_economyAPI);
   API::MailApi::FillMailApi(&m_mailAPI);
+  API::GameSettingsApi::FillGameSettingsApi(&m_gameSettingsAPI);
   API::GameConsoleApi::FillGameConsoleApi(&m_gameConsoleAPI);
   API::FormattingApi::FillFormattingApi(&m_formattingAPI);
   API::GameLogApi::FillGameLogApi(&m_gameLogAPI);
@@ -627,6 +629,7 @@ void PluginManager::FillAPIs() {
   m_coreAPI.sound = &m_soundAPI;
   m_coreAPI.economy = &m_economyAPI;
   m_coreAPI.mail = &m_mailAPI;
+  m_coreAPI.gameSettings = &m_gameSettingsAPI;
   m_coreAPI.climate = &m_climateAPI;
   m_coreAPI.environment = &m_environmentAPI;
   m_coreAPI.json_writer = &m_jsonWriterAPI;

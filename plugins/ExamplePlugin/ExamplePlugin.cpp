@@ -32,6 +32,7 @@
 #include "ExampleJsonAPI.hpp"
 #include "ExampleKeybindsAPI.hpp"
 #include "ExampleLocalizationAPI.hpp"
+#include "ExampleGameSettingsAPI.hpp"
 #include "ExampleMailAPI.hpp"
 #include "ExampleSoundAPI.hpp"
 #include "ExampleStylingAPI.hpp"
@@ -212,6 +213,7 @@ void OnActivated(const SPF_Core_API* core_api) {
   g_ctx.uiAPI = g_ctx.coreAPI->ui;
   g_ctx.soundAPI = g_ctx.coreAPI->sound;
   g_ctx.mailAPI = g_ctx.coreAPI->mail;
+  g_ctx.gameSettingsAPI = g_ctx.coreAPI->gameSettings;
   g_ctx.jsonWriterAPI = g_ctx.coreAPI->json_writer;
   g_ctx.jsonIOAPI = g_ctx.coreAPI->json_io;
 
@@ -353,6 +355,10 @@ void RenderMainWindow(SPF_UI_API* ui, void* user_data) {
   }
   if (ui->UI_BeginTabItem("Mail", nullptr, SPF_TAB_ITEM_FLAG_NONE)) {
     RenderMailTab(ui, user_data);
+    ui->UI_EndTabItem();
+  }
+  if (ui->UI_BeginTabItem("Game Settings", nullptr, SPF_TAB_ITEM_FLAG_NONE)) {
+    RenderGameSettingsTab(ui, user_data);
     ui->UI_EndTabItem();
   }
 

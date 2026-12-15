@@ -25,6 +25,7 @@
 #include <SPF/SPF_API/SPF_Formatting_API.h>
 #include <SPF/SPF_API/SPF_GameConsole_API.h>
 #include <SPF/SPF_API/SPF_GameLog_API.h>
+#include <SPF/SPF_API/SPF_GameSettings_API.h>
 #include <SPF/SPF_API/SPF_GameWorld_API.h>
 #include <SPF/SPF_API/SPF_Hooks_API.h>
 #include <SPF/SPF_API/SPF_Icons.h>
@@ -82,6 +83,7 @@ struct PluginContext {
   const SPF_Climate_API* climateAPI = nullptr;
   SPF_Sound_API* soundAPI = nullptr;
   SPF_Mail_API* mailAPI = nullptr;
+  SPF_GameSettings_API* gameSettingsAPI = nullptr;
   SPF_JsonWriter_API* jsonWriterAPI = nullptr;
   SPF_JsonIO_API* jsonIOAPI = nullptr;
   SPF_Environment_API* environmentAPI = nullptr;

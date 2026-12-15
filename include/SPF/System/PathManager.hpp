@@ -1,5 +1,7 @@
 #pragma once
 
+#include "SPF/System/ProfilePathCache.hpp"
+
 #include <cstdint>
 #include <filesystem>
 #include <minwindef.h>
@@ -165,6 +167,6 @@ class PathManager {
   // Profile Cache
   static uintptr_t m_lastProfileAddr;
   static std::string m_cachedProfileName;
-  static std::filesystem::path m_cachedProfilePath;
+  static ProfilePathCache m_profilePathCache;
 };
 }  // namespace SPF::System

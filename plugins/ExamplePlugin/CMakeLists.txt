@@ -26,6 +26,7 @@ add_library(${PLUGIN_NAME} SHARED
     "ExampleConsoleAPI.cpp"
     "ExampleEnvironmentAPI.cpp"
     "ExampleGameLogAPI.cpp"
+    "ExampleGameSettingsAPI.cpp"
     "ExampleGameWorldAPI.cpp"
     "ExampleGeneralAPI.cpp"
     "ExampleHooksAPI.cpp"

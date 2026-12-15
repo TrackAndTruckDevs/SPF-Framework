@@ -9,6 +9,7 @@
 #include "SPF/Data/GameData/GameObjectFileSystemService.hpp"
 #include "SPF/Data/GameData/GameObjectSessionService.hpp"
 #include "SPF/Data/GameData/GameObjectVehicleService.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
 #include "SPF/Data/GameData/GameWorldService.hpp"
 #include "SPF/Data/GameData/ManagerCoreService.hpp"
 #include "SPF/Data/GameData/SoundService.hpp"
@@ -635,6 +636,7 @@ void Core::InitHooks() {
   ManagerCoreService::GetInstance().Initialize();
   EconomyService::GetInstance().Initialize();
   MailService::GetInstance().Initialize();
+  GameSettingsService::GetInstance().Initialize();
   GameObjectSessionService::GetInstance().Initialize();
   GameObjectFileSystemService::GetInstance().Initialize();
 
