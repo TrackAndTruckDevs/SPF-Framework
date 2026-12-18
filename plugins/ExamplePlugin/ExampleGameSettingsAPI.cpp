@@ -63,6 +63,20 @@ void RenderLookup(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
   ui->UI_Text((std::string("Category: ") + kCategoryNames[settings->GSet_GetCategory(s_name)]).c_str());
 }
 
+/** Session change: the player's value comes back with Restore, on unload, or on exit. */
+void RenderChange(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
+  ui->UI_Text(("g_mirrors: " + ReadText(settings, "g_mirrors")).c_str());
+  if (!settings->GSet_CanSet(PLUGIN_NAME, "g_mirrors")) {
+    ui->UI_TextDisabled("Not available: unsupported game version, or the player decided this value.");
+    return;
+  }
+  if (ui->UI_Button("Mirrors on", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mirrors", 1, SPF_GSET_SCOPE_SESSION);
+  ui->UI_SameLine(0, -1);
+  if (ui->UI_Button("Mirrors off", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mirrors", 0, SPF_GSET_SCOPE_SESSION);
+  ui->UI_SameLine(0, -1);
+  if (ui->UI_Button("Restore the player's value", 0, 0)) settings->GSet_Restore(PLUGIN_NAME, "g_mirrors");
+}
+
 void RefreshRows(const SPF_GameSettings_API* settings, double now) {
   if (s_listedCategory == s_category && now - s_listedAt < 1.0) return;
   s_listedCategory = s_category;
@@ -108,6 +122,8 @@ void RenderGameSettingsTab(SPF_UI_API* ui, void* user_data) {
 
   ui->UI_SeparatorText("Required option");
   RenderRequirement(ui, settings);
+  ui->UI_SeparatorText("Change a setting for this session");
+  RenderChange(ui, settings);
   ui->UI_SeparatorText("Look up a setting");
   RenderLookup(ui, settings);
   ui->UI_SeparatorText("Browse");

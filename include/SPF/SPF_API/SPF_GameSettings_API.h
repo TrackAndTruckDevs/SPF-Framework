@@ -1,12 +1,12 @@
 /**
  * @file SPF_GameSettings_API.h
- * @brief API for reading the player's native game settings.
+ * @brief API for reading and changing the player's native game settings.
  *
- * @details Gives plugins read access to the player's graphics, audio, gameplay,
+ * @details Gives plugins access to the player's graphics, audio, gameplay,
  *          interface, keys, controls, online and accessibility settings, by name
  *          or by category. Plugins can use it to follow the player's preferences,
  *          adapt to the current options, show key assignments, check an option
- *          they depend on, and more. Read-only: it never changes a setting.
+ *          they depend on, change an option for the session, and more.
  *
  *          Settings are addressed by their native name, as found in the game's
  *          config.cfg (g_mirrors, s_master_volume, r_vsync, ...) or in the
@@ -25,6 +25,20 @@
  * Profile settings are loaded once the player has chosen a profile. Before that the
  * game holds default values. Read from OnGameWorldReady on, and read again whenever
  * the current value is needed: there is no change notification.
+ *
+ * ================================================================================================
+ * CHANGING A SETTING
+ * ================================================================================================
+ * The player always comes first. Use SPF_GSET_SCOPE_SESSION: the value applies at once, never
+ * reaches the player's files, and the player's value comes back when the plugin is unloaded or
+ * the game exits. SPF_GSET_SCOPE_CONFIG replaces the player's own value for good: use it only
+ * when the player asked for it.
+ *
+ * A change is refused when the player pinned the setting or chose a value in the framework's
+ * Game Settings window. If the player changes the setting in the Options menu afterwards, the
+ * player's choice stands: do not set the value again every frame.
+ *
+ * Only settings in game memory (GSet_IsLive) can be changed, from OnGameWorldReady on.
  *
  * ================================================================================================
  * USAGE EXAMPLE
@@ -72,14 +86,25 @@ typedef enum SPF_GSet_Category {
 } SPF_GSet_Category;
 
 /**
+ * @enum SPF_GSet_Scope
+ * @brief How long a change lasts.
+ */
+typedef enum SPF_GSet_Scope {
+  /** Until the plugin is unloaded or the game exits. Recommended. */
+  SPF_GSET_SCOPE_SESSION = 0,
+  /** DANGEROUS: replaces the player's value in the game's configuration file, and stays after the plugin is removed. */
+  SPF_GSET_SCOPE_CONFIG = 1
+} SPF_GSet_Scope;
+
+/**
  * @struct SPF_GameSettings_API
- * @brief Read access to native game settings.
+ * @brief Access to native game settings.
  */
 typedef struct SPF_GameSettings_API {
   /**
    * @brief Tells whether settings held in game memory can be read.
-   * @return false when this game version is not supported. Settings from
-   *         controls.sii may still be available.
+   * @return false when this game version is not supported, and for a moment while the
+   *         framework starts. Settings from controls.sii may still be available.
    */
   bool (*GSet_IsReady)(void);
 
@@ -138,6 +163,40 @@ typedef struct SPF_GameSettings_API {
    * @return false if index is out of range or the buffer is invalid.
    */
   bool (*GSet_GetNameAt)(SPF_GSet_Category category, int index, char* out_buffer, int buffer_size);
+
+  /**
+   * @brief Reads the game's default value of a setting as text.
+   * @return Same as GSet_GetString. -1 too for settings from controls.sii.
+   */
+  int (*GSet_GetDefault)(const char* name, char* out_buffer, int buffer_size);
+
+  /**
+   * @brief Tells whether this plugin can currently change a setting.
+   * @return false if the setting is absent, comes from controls.sii or is read-only, if the
+   *         player decided its value, or if this game version does not support changes.
+   */
+  bool (*GSet_CanSet)(const char* pluginName, const char* name);
+
+  /**
+   * @brief Changes a setting. It applies at once.
+   * @param pluginName Name of the calling plugin.
+   * @param name Native setting name.
+   * @param value New value. It is not checked against the range the Options menu allows.
+   * @param scope Use SPF_GSET_SCOPE_SESSION unless the player asked for a permanent change.
+   * @return false if the change was refused: see GSet_CanSet. Also if the value does not suit
+   *         the type of the setting.
+   */
+  bool (*GSet_SetInt)(const char* pluginName, const char* name, int value, SPF_GSet_Scope scope);
+  bool (*GSet_SetFloat)(const char* pluginName, const char* name, float value, SPF_GSet_Scope scope);
+  bool (*GSet_SetString)(const char* pluginName, const char* name, const char* value, SPF_GSet_Scope scope);
+
+  /**
+   * @brief Ends the session value this plugin gave to a setting.
+   * @details The player's value comes back, or the value of another plugin that also changed it.
+   *          Done automatically when the plugin is unloaded. Permanent changes are not undone.
+   * @return false if this plugin has no session value for the setting.
+   */
+  bool (*GSet_Restore)(const char* pluginName, const char* name);
 } SPF_GameSettings_API;
 
 #ifdef __cplusplus

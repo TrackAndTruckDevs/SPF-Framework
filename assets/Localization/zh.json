@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "摄像头"
           },
+          "gameworld_window": {
+            "title": "游戏世界"
+          },
+          "climate_window": {
+            "title": "气候与天气"
+          },
+          "sound_window": {
+            "title": "声音 (FMOD)"
+          },
+          "economy_window": {
+            "title": "经济"
+          },
+          "gamesettings_window": {
+            "title": "游戏设置"
+          },
           "info_window": {
             "title": "环境信息"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "未找到 SoundRef 条目。",
     "soundref_origin": "来源",
     "soundref_event": "事件"
+  },
+  "gamesettings_window": {
+    "title": "游戏设置",
+    "not_ready": "游戏设置服务未就绪 — 未找到偏移量。",
+    "search_hint": "搜索设置...",
+    "refresh": "刷新",
+    "only_changed": "仅已更改",
+    "set_all": "全部应用(临时)",
+    "save_all": "全部保存(config.cfg)",
+    "revert_all": "全部还原",
+    "col_name": "名称",
+    "col_value": "值",
+    "col_default": "默认",
+    "col_state": "状态",
+    "col_actions": "操作",
+    "set": "应用",
+    "save": "保存",
+    "default": "默认",
+    "restore": "还原",
+    "filter": "筛选",
+    "filter_all": "全部",
+    "filter_changed": "已更改",
+    "filter_locked": "已锁定",
+    "filter_differs": "与默认值不同",
+    "filter_saved": "本次会话已保存",
+    "tip_set": "应用 - 仅在本次游戏会话中应用该设置；退出时恢复为 config 中的值",
+    "tip_save": "保存 - 立即将值写入 config.cfg；之后的会话将加载它",
+    "tip_replace": "替换 - 将值写入 framework_settings.json；适用于所有配置文件，插件无法更改",
+    "tip_default": "默认 - 应用游戏的默认值",
+    "tip_restore": "恢复 - 返回会话开始时从 config 读取的值",
+    "changed_by": "更改此项的插件：",
+    "conflict": "多个插件更改了此设置。使用“替换”来自行决定数值。"
   },
   "economy_window": {
     "title": "经济",

@@ -3,6 +3,7 @@
 #include "SPF/Config/IConfigService.hpp"
 #include "SPF/Config/ManifestData.hpp"
 #include "SPF/Data/GameData/GameObjectFileSystemService.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
 #include "SPF/Events/EventManager.hpp"
 #include "SPF/Hooks/HookManager.hpp"  // For registering hooks
 #include "SPF/Hooks/IHook.hpp"
@@ -373,6 +374,9 @@ void PluginManager::UnloadPlugin(const std::string& pluginName) {
 
   // Safety net: unmount any VFS folders the plugin left mounted.
   Data::GameData::GameObjectFileSystemService::GetInstance().UnmountVfsFolders(plugin->name);
+
+  // Put back the game settings the plugin changed for the session.
+  Data::GameData::GameSettingsService::GetInstance().ReleaseAll(plugin->name);
 
   // Clean up all hooks registered by this plugin
   auto& hookManager = Hooks::HookManager::GetInstance();

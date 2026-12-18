@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "カメラ"
           },
+          "gameworld_window": {
+            "title": "ゲームワールド"
+          },
+          "climate_window": {
+            "title": "気候と天気"
+          },
+          "sound_window": {
+            "title": "サウンド (FMOD)"
+          },
+          "economy_window": {
+            "title": "経済"
+          },
+          "gamesettings_window": {
+            "title": "ゲーム設定"
+          },
           "info_window": {
             "title": "環境情報"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "SoundRef エントリが見つかりません。",
     "soundref_origin": "元",
     "soundref_event": "イベント"
+  },
+  "gamesettings_window": {
+    "title": "ゲーム設定",
+    "not_ready": "ゲーム設定サービス未準備 — オフセット未検出。",
+    "search_hint": "設定を検索...",
+    "refresh": "更新",
+    "only_changed": "変更のみ",
+    "set_all": "すべて適用（一時的）",
+    "save_all": "すべて保存（config.cfg）",
+    "revert_all": "すべて元に戻す",
+    "col_name": "名前",
+    "col_value": "値",
+    "col_default": "デフォルト",
+    "col_state": "状態",
+    "col_actions": "操作",
+    "set": "適用",
+    "save": "保存",
+    "default": "デフォルト",
+    "restore": "戻す",
+    "filter": "フィルター",
+    "filter_all": "すべて",
+    "filter_changed": "変更済み",
+    "filter_locked": "ロック済み",
+    "filter_differs": "デフォルトと不同",
+    "filter_saved": "このセッションで保存",
+    "tip_set": "適用 - 設定をこのゲームセッションのみに適用します。終了時は config の値に戻ります",
+    "tip_save": "保存 - 値をすぐに config.cfg に書き込みます。次のセッションから読み込まれます",
+    "tip_replace": "置換 - 値を framework_settings.json に書き込みます。全プロファイルに適用され、プラグインは変更できません",
+    "tip_default": "デフォルト - ゲームのデフォルト値を適用します",
+    "tip_restore": "復元 - セッション開始時に config から読んだ値に戻します",
+    "changed_by": "変更したプラグイン:",
+    "conflict": "複数のプラグインがこの設定を変更しています。「置換」で値を自分で固定できます。"
   },
   "economy_window": {
     "title": "経済",

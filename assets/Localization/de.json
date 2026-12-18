@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Kamera"
           },
+          "gameworld_window": {
+            "title": "Spielwelt"
+          },
+          "climate_window": {
+            "title": "Klima & Wetter"
+          },
+          "sound_window": {
+            "title": "Sounds (FMOD)"
+          },
+          "economy_window": {
+            "title": "Wirtschaft"
+          },
+          "gamesettings_window": {
+            "title": "Spieleinstellungen"
+          },
           "info_window": {
             "title": "Umgebungsinformationen"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Keine SoundRef-Einträge gefunden.",
     "soundref_origin": "Ursprung",
     "soundref_event": "Ereignis"
+  },
+  "gamesettings_window": {
+    "title": "Spieleinstellungen",
+    "not_ready": "Spieleinstellungs-Service nicht bereit — Offsets nicht gefunden.",
+    "search_hint": "Einstellung suchen...",
+    "refresh": "Aktualisieren",
+    "only_changed": "Nur geänderte",
+    "set_all": "Alle anwenden (temporär)",
+    "save_all": "Alle speichern (config.cfg)",
+    "revert_all": "Alle zurücksetzen",
+    "col_name": "Name",
+    "col_value": "Wert",
+    "col_default": "Standard",
+    "col_state": "Status",
+    "col_actions": "Aktionen",
+    "set": "Setzen",
+    "save": "Sichern",
+    "default": "Standard",
+    "restore": "Zurück",
+    "filter": "Filter",
+    "filter_all": "Alle",
+    "filter_changed": "Geändert",
+    "filter_locked": "Gesperrt",
+    "filter_differs": "Weicht vom Standard ab",
+    "filter_saved": "In dieser Sitzung gespeichert",
+    "tip_set": "Anwenden - Einstellung nur für diese Spielsitzung anwenden; beim Beenden wird der Wert aus config wiederhergestellt",
+    "tip_save": "Speichern - Wert sofort in config.cfg schreiben; nächste Sitzungen laden ihn",
+    "tip_replace": "Ersetzen - Wert in framework_settings.json schreiben; gilt für alle Profile, Plugins können ihn nicht ändern",
+    "tip_default": "Standard - Standardwert des Spiels anwenden",
+    "tip_restore": "Zurücksetzen - zum beim Sitzungsstart aus config gelesenen Wert zurückkehren",
+    "changed_by": "Geändert von Plugin:",
+    "conflict": "Mehrere Plugins ändern diese Einstellung. Mit Ersetzen legst du deinen eigenen Wert fest."
   },
   "economy_window": {
     "title": "Wirtschaft",

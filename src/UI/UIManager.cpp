@@ -43,6 +43,7 @@
 #include "SPF/UI/Fonts/RobotoMonoRegular.h"
 #include "SPF/UI/ToolsWindow.hpp"  // Added for ToolsWindow creation
 #include "SPF/UI/EconomyWindow.hpp"     // Added for EconomyWindow creation
+#include "SPF/UI/GameSettingsWindow.hpp"  // Added for GameSettingsWindow creation
 #include "SPF/UI/GameWorldWindow.hpp"    // Added for GameWorldWindow creation
 #include "SPF/UI/HooksWindow.hpp"        // Added for HooksWindow creation
 #include "SPF/UI/IMESupport.hpp"
@@ -1377,6 +1378,10 @@ void UIManager::CreateAndRegisterFrameworkWindows() {
   // Economy Window
   auto economyWindow = std::make_shared<EconomyWindow>("framework", "economy_window", Data::GameData::EconomyService::GetInstance());
   RegisterWindow(economyWindow);
+
+  // Game Settings Window (all cvars: set/save/revert/reset)
+  auto gameSettingsWindow = std::make_shared<GameSettingsWindow>("framework", "gamesettings_window", Data::GameData::GameSettingsService::GetInstance());
+  RegisterWindow(gameSettingsWindow);
 
   // Notifications (Global) — must be created before the status check block below,
   // because Updated fires ShowNotificationEx which needs m_notificationWindow.

@@ -466,8 +466,8 @@ struct SPF_Core_API {
   SPF_Mail_API* mail;
 
   /**
-   * @brief Game Settings API. For reading the player's native game options, so a
-   *        plugin can check its requirements. Read-only.
+   * @brief Game Settings API. For reading the player's native game options
+   *        and changing them for the session.
    */
   SPF_GameSettings_API* gameSettings;
 };

@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Cámara"
           },
+          "gameworld_window": {
+            "title": "Mundo del juego"
+          },
+          "climate_window": {
+            "title": "Clima y Meteorología"
+          },
+          "sound_window": {
+            "title": "Sonidos (FMOD)"
+          },
+          "economy_window": {
+            "title": "Economía"
+          },
+          "gamesettings_window": {
+            "title": "Ajustes del juego"
+          },
           "info_window": {
             "title": "Información del Entorno"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "No se encontraron entradas SoundRef.",
     "soundref_origin": "Origen",
     "soundref_event": "Evento"
+  },
+  "gamesettings_window": {
+    "title": "Ajustes del juego",
+    "not_ready": "Servicio de ajustes no listo — offsets no encontrados.",
+    "search_hint": "Buscar ajuste...",
+    "refresh": "Actualizar",
+    "only_changed": "Solo cambiados",
+    "set_all": "Aplicar todos (transitorio)",
+    "save_all": "Guardar todos (config.cfg)",
+    "revert_all": "Revertir todo",
+    "col_name": "Nombre",
+    "col_value": "Valor",
+    "col_default": "Predeterminado",
+    "col_state": "Estado",
+    "col_actions": "Acciones",
+    "set": "Aplicar",
+    "save": "Guardar",
+    "default": "Def.",
+    "restore": "Atrás",
+    "filter": "Filtro",
+    "filter_all": "Todos",
+    "filter_changed": "Cambiado",
+    "filter_locked": "Bloqueado",
+    "filter_differs": "Difiere del valor predeterminado",
+    "filter_saved": "Guardado en esta sesión",
+    "tip_set": "Aplicar - aplicar la configuración solo durante esta sesión; al salir se restaura el valor de config",
+    "tip_save": "Guardar - escribir el valor en config.cfg al instante; las próximas sesiones lo cargarán",
+    "tip_replace": "Reemplazar - escribir el valor en framework_settings.json; se aplica a todos los perfiles y los plugins no podrán cambiarlo",
+    "tip_default": "Predeterminado - aplicar el valor predeterminado del juego",
+    "tip_restore": "Restaurar - volver al valor leído de config al inicio de la sesión",
+    "changed_by": "Cambiado por el plugin:",
+    "conflict": "Varios plugins cambian este ajuste. Usa Reemplazar para elegir tú el valor."
   },
   "economy_window": {
     "title": "Economía",

@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Kamera"
           },
+          "gameworld_window": {
+            "title": "Oyun Dünyası"
+          },
+          "climate_window": {
+            "title": "İklim & Hava Durumu"
+          },
+          "sound_window": {
+            "title": "Sesler (FMOD)"
+          },
+          "economy_window": {
+            "title": "Ekonomi"
+          },
+          "gamesettings_window": {
+            "title": "Oyun Ayarları"
+          },
           "info_window": {
             "title": "Ortam Bilgileri"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "SoundRef girişi bulunamadı.",
     "soundref_origin": "Köken",
     "soundref_event": "Olay"
+  },
+  "gamesettings_window": {
+    "title": "Oyun Ayarları",
+    "not_ready": "Oyun ayarları servisi hazır değil — ofsetler bulunamadı.",
+    "search_hint": "Ayar ara...",
+    "refresh": "Yenile",
+    "only_changed": "Sadece değişen",
+    "set_all": "Tümünü uygula (geçici)",
+    "save_all": "Tümünü kaydet (config.cfg)",
+    "revert_all": "Tümünü geri al",
+    "col_name": "Ad",
+    "col_value": "Değer",
+    "col_default": "Varsayılan",
+    "col_state": "Durum",
+    "col_actions": "İşlemler",
+    "set": "Uygula",
+    "save": "Kaydet",
+    "default": "Vars.",
+    "restore": "Geri",
+    "filter": "Filtre",
+    "filter_all": "Tümü",
+    "filter_changed": "Değiştirildi",
+    "filter_locked": "Kilitli",
+    "filter_differs": "Varsayılandan farklı",
+    "filter_saved": "Bu oturumda kaydedildi",
+    "tip_set": "Uygula - ayarı yalnızca bu oyun oturumuna uygula; çıkışta değer config'deki haline döner",
+    "tip_save": "Kaydet - değeri hemen config.cfg dosyasına yaz; sonraki oturumlar bunu yükler",
+    "tip_replace": "Değiştir - değeri framework_settings.json dosyasına yaz; tüm profiller için geçerlidir, eklentiler bunu değiştiremez",
+    "tip_default": "Varsayılan - oyunun varsayılan değerini uygula",
+    "tip_restore": "Geri al - oturum başında config'den okunan değere dön",
+    "changed_by": "Değiştiren eklenti:",
+    "conflict": "Birden fazla eklenti bu ayarı değiştiriyor. Değeri kendin seçmek için Değiştir'i kullan."
   },
   "economy_window": {
     "title": "Ekonomi",

@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Camera"
           },
+          "gameworld_window": {
+            "title": "Gamewereld"
+          },
+          "climate_window": {
+            "title": "Klimaat & Weer"
+          },
+          "sound_window": {
+            "title": "Geluiden (FMOD)"
+          },
+          "economy_window": {
+            "title": "Economie"
+          },
+          "gamesettings_window": {
+            "title": "Spelinstellingen"
+          },
           "info_window": {
             "title": "Omgevingsinformatie"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Geen SoundRef-items gevonden.",
     "soundref_origin": "Oorsprong",
     "soundref_event": "Gebeurtenis"
+  },
+  "gamesettings_window": {
+    "title": "Spelinstellingen",
+    "not_ready": "Spelinstellingenservice niet klaar — offsets niet gevonden.",
+    "search_hint": "Instelling zoeken...",
+    "refresh": "Vernieuwen",
+    "only_changed": "Alleen gewijzigde",
+    "set_all": "Alles toepassen (tijdelijk)",
+    "save_all": "Alles opslaan (config.cfg)",
+    "revert_all": "Alles ongedaan maken",
+    "col_name": "Naam",
+    "col_value": "Waarde",
+    "col_default": "Standaard",
+    "col_state": "Status",
+    "col_actions": "Acties",
+    "set": "Toepassen",
+    "save": "Opslaan",
+    "default": "Standaard",
+    "restore": "Terug",
+    "filter": "Filter",
+    "filter_all": "Alle",
+    "filter_changed": "Gewijzigd",
+    "filter_locked": "Vergrendeld",
+    "filter_differs": "Wijkt af van standaard",
+    "filter_saved": "Opgeslagen in deze sessie",
+    "tip_set": "Toepassen - pas de instelling alleen toe op deze gamesessie; bij afsluiten keert de waarde uit config terug",
+    "tip_save": "Opslaan - schrijf de waarde direct naar config.cfg; volgende sessies laden deze",
+    "tip_replace": "Vervangen - schrijf de waarde naar framework_settings.json; geldt voor alle profielen, plugins kunnen dit niet wijzigen",
+    "tip_default": "Standaard - pas de standaardwaarde van het spel toe",
+    "tip_restore": "Herstellen - keer terug naar de waarde die bij start uit config is gelezen",
+    "changed_by": "Gewijzigd door plugin:",
+    "conflict": "Meerdere plugins wijzigen deze instelling. Gebruik Vervangen om zelf de waarde te kiezen."
   },
   "economy_window": {
     "title": "Economie",

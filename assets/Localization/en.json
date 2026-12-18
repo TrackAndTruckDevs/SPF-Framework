@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Camera"
           },
+          "gameworld_window": {
+            "title": "Game World"
+          },
+          "climate_window": {
+            "title": "Climate & Weather"
+          },
+          "sound_window": {
+            "title": "Sounds (FMOD)"
+          },
+          "economy_window": {
+            "title": "Economy"
+          },
+          "gamesettings_window": {
+            "title": "Game Settings"
+          },
           "info_window": {
             "title": "Environment Info"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "No SoundRef entries found.",
     "soundref_origin": "Origin",
     "soundref_event": "Event"
+  },
+  "gamesettings_window": {
+    "title": "Game Settings",
+    "not_ready": "Game settings service not ready — finder offsets unresolved.",
+    "search_hint": "Search setting...",
+    "refresh": "Refresh",
+    "only_changed": "Only changed",
+    "set_all": "Set All (transient)",
+    "save_all": "Save All (config.cfg)",
+    "revert_all": "Revert All",
+    "col_name": "Name",
+    "col_value": "Value",
+    "col_default": "Default",
+    "col_state": "State",
+    "col_actions": "Actions",
+    "set": "Set",
+    "save": "Save",
+    "default": "Default",
+    "restore": "Undo",
+    "filter": "Filter",
+    "filter_all": "All",
+    "filter_changed": "Changed",
+    "filter_locked": "Locked",
+    "filter_differs": "Differs from default",
+    "filter_saved": "Saved this session",
+    "tip_set": "Apply - apply the setting for this game session only; on exit it reverts to the value from config",
+    "tip_save": "Save - immediately write the value to config; future sessions load it",
+    "tip_replace": "Override - write the value to framework_settings.json; applies to all profiles and plugins cannot change it",
+    "tip_default": "Default - apply the game's default value for this setting",
+    "tip_restore": "Restore - return to the value read from config at session start",
+    "changed_by": "Changed by plugin:",
+    "conflict": "Several plugins change this setting. Use Override to choose the value yourself."
   },
   "economy_window": {
     "title": "Economy",

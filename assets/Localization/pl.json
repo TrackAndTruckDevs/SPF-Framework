@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Kamera"
           },
+          "gameworld_window": {
+            "title": "Świat gry"
+          },
+          "climate_window": {
+            "title": "Klimat & Pogoda"
+          },
+          "sound_window": {
+            "title": "Dźwięki (FMOD)"
+          },
+          "economy_window": {
+            "title": "Ekonomia"
+          },
+          "gamesettings_window": {
+            "title": "Ustawienia gry"
+          },
           "info_window": {
             "title": "Informacje o środowisku"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Nie znaleziono wpisów SoundRef.",
     "soundref_origin": "Pochodzenie",
     "soundref_event": "Zdarzenie"
+  },
+  "gamesettings_window": {
+    "title": "Ustawienia gry",
+    "not_ready": "Usługa ustawień gry nie jest gotowa — nie znaleziono offsetów.",
+    "search_hint": "Szukaj ustawienia...",
+    "refresh": "Odśwież",
+    "only_changed": "Tylko zmienione",
+    "set_all": "Zastosuj wszystkie (tymczasowo)",
+    "save_all": "Zapisz wszystkie (config.cfg)",
+    "revert_all": "Cofnij wszystkie",
+    "col_name": "Nazwa",
+    "col_value": "Wartość",
+    "col_default": "Domyślne",
+    "col_state": "Stan",
+    "col_actions": "Akcje",
+    "set": "Zastos.",
+    "save": "Zapisz",
+    "default": "Domyślne",
+    "restore": "Wstecz",
+    "filter": "Filtr",
+    "filter_all": "Wszystkie",
+    "filter_changed": "Zmienione",
+    "filter_locked": "Zablokowane",
+    "filter_differs": "Różni się od domyślnego",
+    "filter_saved": "Zapisane w sesji",
+    "tip_set": "Zastosuj - zastosuj ustawienie tylko na czas sesji gry; przy wyjściu wartość wróci do wartości z config",
+    "tip_save": "Zapisz - natychmiast zapisz wartość do pliku config; kolejne sesje będą się z niego ładować",
+    "tip_replace": "Zastąp - zapisz wartość do framework_settings.json; działa na wszystkie profile, wtyczki nie będą mogły jej zmienić",
+    "tip_default": "Domyślne - zastosuj domyślną wartość gry",
+    "tip_restore": "Przywróć - wróć do wartości odczytanej z config na starcie sesji",
+    "changed_by": "Zmienione przez wtyczkę:",
+    "conflict": "Kilka wtyczek zmienia to ustawienie. Użyj Zastąp, aby samodzielnie wybrać wartość."
   },
   "economy_window": {
     "title": "Ekonomia",

@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Fotocamera"
           },
+          "gameworld_window": {
+            "title": "Mondo di gioco"
+          },
+          "climate_window": {
+            "title": "Clima e Meteo"
+          },
+          "sound_window": {
+            "title": "Suoni (FMOD)"
+          },
+          "economy_window": {
+            "title": "Economia"
+          },
+          "gamesettings_window": {
+            "title": "Impostazioni di gioco"
+          },
           "info_window": {
             "title": "Informazioni sull'ambiente"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Nessuna voce SoundRef trovata.",
     "soundref_origin": "Origine",
     "soundref_event": "Evento"
+  },
+  "gamesettings_window": {
+    "title": "Impostazioni di gioco",
+    "not_ready": "Servizio impostazioni non pronto — offset non trovati.",
+    "search_hint": "Cerca impostazione...",
+    "refresh": "Aggiorna",
+    "only_changed": "Solo modificati",
+    "set_all": "Applica tutti (transitorio)",
+    "save_all": "Salva tutti (config.cfg)",
+    "revert_all": "Ripristina tutto",
+    "col_name": "Nome",
+    "col_value": "Valore",
+    "col_default": "Predefinito",
+    "col_state": "Stato",
+    "col_actions": "Azioni",
+    "set": "Applica",
+    "save": "Salva",
+    "default": "Predef.",
+    "restore": "Indietro",
+    "filter": "Filtro",
+    "filter_all": "Tutti",
+    "filter_changed": "Modificato",
+    "filter_locked": "Bloccato",
+    "filter_differs": "Diverso dal predefinito",
+    "filter_saved": "Salvato in questa sessione",
+    "tip_set": "Applica - applica l'impostazione solo per questa sessione di gioco; all'uscita il valore torna da config",
+    "tip_save": "Salva - scrive subito il valore in config.cfg; le sessioni successive lo caricheranno",
+    "tip_replace": "Sostituisci - scrive il valore in framework_settings.json; vale per tutti i profili, i plugin non potranno modificarlo",
+    "tip_default": "Predefinito - applica il valore predefinito del gioco",
+    "tip_restore": "Ripristina - torna al valore letto da config all'avvio della sessione",
+    "changed_by": "Modificato dal plugin:",
+    "conflict": "Più plugin modificano questa impostazione. Usa Sostituisci per scegliere tu il valore."
   },
   "economy_window": {
     "title": "Economia",
