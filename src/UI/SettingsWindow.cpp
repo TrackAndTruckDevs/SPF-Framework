@@ -181,11 +181,22 @@ void SettingsWindow::RenderSettingsNode(const std::string& key, const nlohmann::
             slider_flags |= ImGuiSliderFlags_Logarithmic;
           }
           int value = valueNode->get<int>();
+          if (auto pendingIt = m_pendingIntSliderValues.find(fullSystemPath); pendingIt != m_pendingIntSliderValues.end()) {
+            value = pendingIt->second;
+          }
           int min_val = params.value("min", 0);
           int max_val = params.value("max", 100);
           std::string format = params.value("format", "%d");
           if (ImGui::SliderInt(("##" + key).c_str(), &value, min_val, max_val, format.c_str(), slider_flags)) {
-            m_eventManager.System.OnRequestSettingChange.Call({m_currentComponent, fullSystemPath, value});
+            m_pendingIntSliderValues[fullSystemPath] = value;
+          }
+          if (ImGui::IsItemDeactivatedAfterEdit()) {
+            if (auto pendingIt = m_pendingIntSliderValues.find(fullSystemPath); pendingIt != m_pendingIntSliderValues.end()) {
+              m_eventManager.System.OnRequestSettingChange.Call({m_currentComponent, fullSystemPath, pendingIt->second});
+              m_pendingIntSliderValues.erase(pendingIt);
+            }
+          } else if (!ImGui::IsItemActive()) {
+            m_pendingIntSliderValues.erase(fullSystemPath);  // Stale pending (interaction was interrupted)
           }
           ShowTooltip();
           renderedWithCustomWidget = true;
@@ -196,11 +207,22 @@ void SettingsWindow::RenderSettingsNode(const std::string& key, const nlohmann::
             slider_flags |= ImGuiSliderFlags_Logarithmic;
           }
           float value = valueNode->get<float>();
+          if (auto pendingIt = m_pendingFloatSliderValues.find(fullSystemPath); pendingIt != m_pendingFloatSliderValues.end()) {
+            value = pendingIt->second;
+          }
           float min_val = params.value("min", 0.0f);
           float max_val = params.value("max", 100.0f);
           std::string format = params.value("format", "%.3f");
           if (ImGui::SliderFloat(("##" + key).c_str(), &value, min_val, max_val, format.c_str(), slider_flags)) {
-            m_eventManager.System.OnRequestSettingChange.Call({m_currentComponent, fullSystemPath, value});
+            m_pendingFloatSliderValues[fullSystemPath] = value;
+          }
+          if (ImGui::IsItemDeactivatedAfterEdit()) {
+            if (auto pendingIt = m_pendingFloatSliderValues.find(fullSystemPath); pendingIt != m_pendingFloatSliderValues.end()) {
+              m_eventManager.System.OnRequestSettingChange.Call({m_currentComponent, fullSystemPath, pendingIt->second});
+              m_pendingFloatSliderValues.erase(pendingIt);
+            }
+          } else if (!ImGui::IsItemActive()) {
+            m_pendingFloatSliderValues.erase(fullSystemPath);  // Stale pending (interaction was interrupted)
           }
           ShowTooltip();
           renderedWithCustomWidget = true;

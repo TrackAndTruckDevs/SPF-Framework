@@ -48,6 +48,12 @@ class SettingsWindow : public BaseWindow {
   // and UIManager::GetBindingDetailsPopup().
   std::map<uint32_t, int> m_hardwareCodeUsageCount;
 
+  // Slider edits are deferred: the widget edits a pending value while the mouse is held,
+  // and OnRequestSettingChange fires only on deactivation (mouse release), so settings
+  // like UI scale are not re-applied on every drag frame.
+  std::map<std::string, int> m_pendingIntSliderValues;
+  std::map<std::string, float> m_pendingFloatSliderValues;
+
   std::vector<std::string> m_configurableComponents;
   std::string m_currentComponent = "framework";
 
