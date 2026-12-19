@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "카메라"
           },
+          "gameworld_window": {
+            "title": "게임 월드"
+          },
+          "climate_window": {
+            "title": "기후 및 날씨"
+          },
+          "sound_window": {
+            "title": "사운드 (FMOD)"
+          },
+          "economy_window": {
+            "title": "경제"
+          },
+          "gamesettings_window": {
+            "title": "게임 설정"
+          },
           "info_window": {
             "title": "환경 정보"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "SoundRef 항목을 찾을 수 없습니다.",
     "soundref_origin": "원본",
     "soundref_event": "이벤트"
+  },
+  "gamesettings_window": {
+    "title": "게임 설정",
+    "not_ready": "게임 설정 서비스 준비 안됨 — 오프셋 미발견.",
+    "search_hint": "설정 검색...",
+    "refresh": "새로고침",
+    "only_changed": "변경됨만",
+    "set_all": "모두 적용(일시적)",
+    "save_all": "모두 저장(config.cfg)",
+    "revert_all": "모두 되돌리기",
+    "col_name": "이름",
+    "col_value": "값",
+    "col_default": "기본값",
+    "col_state": "상태",
+    "col_actions": "작업",
+    "set": "적용",
+    "save": "저장",
+    "default": "기본값",
+    "restore": "되돌리기",
+    "filter": "필터",
+    "filter_all": "전체",
+    "filter_changed": "변경됨",
+    "filter_locked": "잠김",
+    "filter_differs": "기본값과 다름",
+    "filter_saved": "이 세션에서 저장됨",
+    "tip_set": "적용 - 이 게임 세션에만 설정을 적용합니다. 종료하면 config 값으로 돌아갑니다",
+    "tip_save": "저장 - 값을 즉시 config.cfg에 기록합니다. 다음 세션에서 로드됩니다",
+    "tip_replace": "교체 - 값을 framework_settings.json에 기록합니다. 모든 프로필에 적용되며 플러그인은 변경할 수 없습니다",
+    "tip_default": "기본값 - 게임 기본값을 적용합니다",
+    "tip_restore": "복원 - 세션 시작 시 config에서 읽은 값으로 돌아갑니다",
+    "changed_by": "변경한 플러그인:",
+    "conflict": "여러 플러그인이 이 설정을 변경합니다. 교체로 값을 직접 지정하세요."
   },
   "economy_window": {
     "title": "경제",

@@ -26,7 +26,7 @@ std::filesystem::path PathManager::m_localizationPath;
 
 uintptr_t PathManager::m_lastProfileAddr = 0;
 std::string PathManager::m_cachedProfileName;
-std::filesystem::path PathManager::m_cachedProfilePath;
+ProfilePathCache PathManager::m_profilePathCache;
 
 namespace {
 // Simple sanity check for pointers in user-mode x64 space
@@ -162,27 +162,26 @@ std::filesystem::path PathManager::GetCurrentProfilePath() {
   uintptr_t profile = *reinterpret_cast<uintptr_t*>(profileHandle);
   if (!IsValidPointer(profile)) return "";
 
-  // SMART CACHE: Re-calculate only if the profile pointer has changed
-  if (profile == m_lastProfileAddr && !m_cachedProfilePath.empty()) {
-    return m_cachedProfilePath;
-  }
-
-  logger->Debug("Profile change detected. Old: {:#x}, New: {:#x}", m_lastProfileAddr, profile);
-  m_lastProfileAddr = profile;
-
   auto& sessionService = Data::GameData::GameObjectSessionService::GetInstance();
 
   // 4. Extract Display Name and Profile Type using dynamic offsets
-  const char** ppDisplayName = reinterpret_cast<const char**>(profile + sessionService.GetProfileDisplayNameOffset());
-  if (!ppDisplayName || !IsValidPointer((uintptr_t)*ppDisplayName)) {
-    logger->Error("GetCurrentProfilePath: DisplayName pointer is invalid.");
+  const bool isNewAddress = profile != m_lastProfileAddr;
+  if (isNewAddress) {
+    logger->Debug("Profile change detected. Old: {:#x}, New: {:#x}", m_lastProfileAddr, profile);
+    m_lastProfileAddr = profile;
+  }
+
+  const char* displayName = *reinterpret_cast<const char**>(profile + sessionService.GetProfileDisplayNameOffset());
+  if (!IsValidPointer(reinterpret_cast<uintptr_t>(displayName)) || displayName[0] == '\0') {
+    if (isNewAddress) logger->Error("GetCurrentProfilePath: DisplayName is invalid.");
     return "";
   }
 
-  const char* displayName = *ppDisplayName;
-  logger->Debug("GetCurrentProfilePath: Resolved DisplayName: '{}'", displayName);
-
   int profileType = *reinterpret_cast<int*>(profile + sessionService.GetProfileTypeOffset());
+
+  // SMART CACHE: the name and type decide the folder; the address may be reused by the game.
+  if (auto cachedPath = m_profilePathCache.Find(profileType, displayName)) return *cachedPath;
+  logger->Debug("GetCurrentProfilePath: Resolved DisplayName: '{}'", displayName);
 
   // 5. Determine subdirectory based on profile type (Logic from SetProfileBasePath)
   std::string profilesSubDir = "profiles";
@@ -201,13 +200,13 @@ std::filesystem::path PathManager::GetCurrentProfilePath() {
 
   // 7. Convert Display Name to HEX and combine: Home + SubDir + HexName
   std::string hexName = StringToHex(displayName);
-  m_cachedProfilePath = (FromUtf8(homePhysical) / profilesSubDir / hexName).make_preferred();
+  std::filesystem::path profilePath = (FromUtf8(homePhysical) / profilesSubDir / hexName).make_preferred();
+  m_profilePathCache.Store(profileType, displayName, profilePath);
   m_cachedProfileName = displayName;
-  m_lastProfileAddr = profile;
 
-  logger->Info("Active profile identified: '{}' (Type: {}), Path: '{}'", displayName, profileType, ToUtf8(m_cachedProfilePath));
+  logger->Info("Active profile identified: '{}' (Type: {}), Path: '{}'", displayName, profileType, ToUtf8(profilePath));
 
-  return m_cachedProfilePath;
+  return profilePath;
 }
 
 std::string PathManager::GetCurrentProfileName() {

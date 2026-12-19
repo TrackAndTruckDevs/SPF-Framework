@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Kamera"
           },
+          "gameworld_window": {
+            "title": "Herní svět"
+          },
+          "climate_window": {
+            "title": "Podnebí & Počasí"
+          },
+          "sound_window": {
+            "title": "Zvuky (FMOD)"
+          },
+          "economy_window": {
+            "title": "Ekonomika"
+          },
+          "gamesettings_window": {
+            "title": "Herní nastavení"
+          },
           "info_window": {
             "title": "Informace o prostředí"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Nebyly nalezeny žádné položky SoundRef.",
     "soundref_origin": "Původ",
     "soundref_event": "Událost"
+  },
+  "gamesettings_window": {
+    "title": "Herní nastavení",
+    "not_ready": "Služba herního nastavení není připravena — offsety nenalezeny.",
+    "search_hint": "Hledat nastavení...",
+    "refresh": "Obnovit",
+    "only_changed": "Pouze změněné",
+    "set_all": "Použít vše (dočasně)",
+    "save_all": "Uložit vše (config.cfg)",
+    "revert_all": "Vrátit vše",
+    "col_name": "Název",
+    "col_value": "Hodnota",
+    "col_default": "Výchozí",
+    "col_state": "Stav",
+    "col_actions": "Akce",
+    "set": "Použít",
+    "save": "Uložit",
+    "default": "Výchozí",
+    "restore": "Zpět",
+    "filter": "Filtr",
+    "filter_all": "Vše",
+    "filter_changed": "Změněno",
+    "filter_locked": "Zamčeno",
+    "filter_differs": "Lší se od výchozího",
+    "filter_saved": "Uloženo v této relaci",
+    "tip_set": "Použít - použít nastavení jen na tento herní seanci; při ukončení se hodnota vrátí z config",
+    "tip_save": "Uložit - okamžitě zapsat hodnotu do config.cfg; další seance ji načtou",
+    "tip_replace": "Nahradit - zapsat hodnotu do framework_settings.json; platí pro všechny profily, pluginy ji nebudou moci změnit",
+    "tip_default": "Výchozí - použít výchozí herní hodnotu",
+    "tip_restore": "Obnovit - vrátit se k hodnotě načtené z config na začátku seance",
+    "changed_by": "Změnil plugin:",
+    "conflict": "Toto nastavení mění více pluginů. Pomocí Nahradit vyberete vlastní hodnotu."
   },
   "economy_window": {
     "title": "Ekonomika",

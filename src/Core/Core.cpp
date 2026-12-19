@@ -9,6 +9,7 @@
 #include "SPF/Data/GameData/GameObjectFileSystemService.hpp"
 #include "SPF/Data/GameData/GameObjectSessionService.hpp"
 #include "SPF/Data/GameData/GameObjectVehicleService.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
 #include "SPF/Data/GameData/GameWorldService.hpp"
 #include "SPF/Data/GameData/ManagerCoreService.hpp"
 #include "SPF/Data/GameData/SoundService.hpp"
@@ -291,6 +292,9 @@ void Core::Reset() {
   // Step 2: Unload all plugins (their draw callbacks can no longer run).
   m_logger->Info("-> [Reset] Step 2/5: Unloading plugins...");
   PluginManager::GetInstance().UnloadAllPlugins();
+
+  // Put the player's game settings back before the game saves its configuration on exit.
+  GameSettingsService::GetInstance().Shutdown();
 
   // Full world-scoped teardown: data services drop cached world state and the
   // camera stack uninstalls. The world may change while the framework is down
@@ -635,6 +639,7 @@ void Core::InitHooks() {
   ManagerCoreService::GetInstance().Initialize();
   EconomyService::GetInstance().Initialize();
   MailService::GetInstance().Initialize();
+  GameSettingsService::GetInstance().Initialize(*m_configService);
   GameObjectSessionService::GetInstance().Initialize();
   GameObjectFileSystemService::GetInstance().Initialize();
 
@@ -704,6 +709,9 @@ void Core::ShutdownManagers() {
 
 void Core::ShutdownServices() {
   m_logger->Info("--> Shutting down core services...");
+
+  // Normally done by Reset() already; needs the config service.
+  GameSettingsService::GetInstance().Shutdown();
 
   // Unbind all event handlers and reset the sinks.
   m_logger->Info("    -> Unbinding event handlers and resetting sinks...");
@@ -799,6 +807,13 @@ void Core::PerformDeferredInitialization() {
     logger->Debug("Sound (FMOD) offsets resolved.");
   }
 
+  // 4c. Locate the game settings
+  auto& gameSettingsService = GameSettingsService::GetInstance();
+  gameSettingsService.Locate();
+  if (gameSettingsService.IsReady()) {
+    logger->Debug("Game settings located.");
+  }
+
   // 5. Calculate framework build hash
   EnvironmentManager::GetInstance().CalculateBuildHash();
 
@@ -821,6 +836,9 @@ void Core::PerformDeferredInitialization() {
   m_logger->Info("     |-- Low-level Hooks:            {:>5} ms", m_hooksMs);
   m_logger->Info("     |-- Deferred Background Tasks:  {:>5} ms", m_deferredMs);
   m_logger->Info("<<<---------------------------------------------->>>");
+
+  // Dump every game setting right after the loading report.
+  gameSettingsService.LogAllSettings();
 }
 
 void Core::Update() {
@@ -926,6 +944,9 @@ void Core::FinalizeWorldInitialization() {
       m_logger->Warn("{} is not ready yet (waiting for dependencies or game data).", service->GetName());
     }
   }
+
+  // The profile is loaded by now: plugins are notified next and can change its settings.
+  GameSettingsService::GetInstance().OnWorldReady();
 
   // Re-install FMOD hooks if they were torn down by world reload.
   auto& fmodApi = Fmod::FmodApi::GetInstance();

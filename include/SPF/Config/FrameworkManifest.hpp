@@ -162,7 +162,10 @@ inline const ManifestData& GetFrameworkManifestData() {
                           {.isVisible = true, .isInteractive = false, .posX = 0, .posY = 0, .sizeW = 0, .sizeH = 0, .isCollapsed = false, .isDocked = true, .dockPriority = 11, .allowUndocking = false, .autoScroll = false, .isDeveloperOnly = true}},
                          {"economy_window",
                           {.isVisible = true, .isInteractive = false, .posX = 0, .posY = 0, .sizeW = 0, .sizeH = 0, .isCollapsed = false, .isDocked = true, .dockPriority = 10, .allowUndocking = false, .autoScroll = false, .isDeveloperOnly = true}},
-                         {"info_window", {.isVisible = true, .isInteractive = false, .posX = 0, .posY = 0, .sizeW = 0, .sizeH = 0, .isCollapsed = false, .isDocked = true, .dockPriority = 11, .allowUndocking = false, .autoScroll = false}}}},
+                         {"gamesettings_window",
+                          {.isVisible = true, .isInteractive = false, .posX = 0, .posY = 0, .sizeW = 0, .sizeH = 0, .isCollapsed = false, .isDocked = true, .dockPriority = 12, .allowUndocking = false, .autoScroll = false, .isDeveloperOnly = false}},
+                         {"info_window",
+                          {.isVisible = true, .isInteractive = false, .posX = 0, .posY = 0, .sizeW = 0, .sizeH = 0, .isCollapsed = false, .isDocked = true, .dockPriority = 11, .allowUndocking = false, .autoScroll = false, .isDeveloperOnly = false}}}},
 
       // --- Metadata for framework's own settings ---
       .customSettingsMetadata =
@@ -207,6 +210,7 @@ inline const ManifestData& GetFrameworkManifestData() {
         {"climate_window", "settings_window.setting_names.ui.windows.climate_window.title", ""},
         {"sound_window", "settings_window.setting_names.ui.windows.sound_window.title", ""},
         {"economy_window", "settings_window.setting_names.ui.windows.economy_window.title", ""},
+        {"gamesettings_window", "settings_window.setting_names.ui.windows.gamesettings_window.title", ""},
         {"info_window", "settings_window.setting_names.ui.windows.info_window.title", ""},
 
         // Generic metadata for window properties

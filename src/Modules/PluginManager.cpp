@@ -3,6 +3,7 @@
 #include "SPF/Config/IConfigService.hpp"
 #include "SPF/Config/ManifestData.hpp"
 #include "SPF/Data/GameData/GameObjectFileSystemService.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
 #include "SPF/Events/EventManager.hpp"
 #include "SPF/Hooks/HookManager.hpp"  // For registering hooks
 #include "SPF/Hooks/IHook.hpp"
@@ -15,6 +16,7 @@
 #include "SPF/Modules/API/EnvironmentApi.hpp"
 #include "SPF/Modules/API/FormattingApi.hpp"
 #include "SPF/Modules/API/GameConsoleApi.hpp"
+#include "SPF/Modules/API/GameSettingsApi.hpp"
 #include "SPF/Modules/API/GameLogApi.hpp"
 #include "SPF/Modules/API/GameWorldApi.hpp"
 #include "SPF/Modules/API/HooksApi.hpp"
@@ -373,6 +375,9 @@ void PluginManager::UnloadPlugin(const std::string& pluginName) {
   // Safety net: unmount any VFS folders the plugin left mounted.
   Data::GameData::GameObjectFileSystemService::GetInstance().UnmountVfsFolders(plugin->name);
 
+  // Put back the game settings the plugin changed for the session.
+  Data::GameData::GameSettingsService::GetInstance().ReleaseAll(plugin->name);
+
   // Clean up all hooks registered by this plugin
   auto& hookManager = Hooks::HookManager::GetInstance();
   m_pluginHooks.erase(std::remove_if(m_pluginHooks.begin(),
@@ -588,6 +593,7 @@ void PluginManager::FillAPIs() {
   API::SoundApi::FillSoundApi(&m_soundAPI);
   API::EconomyApi::FillEconomyApi(&m_economyAPI);
   API::MailApi::FillMailApi(&m_mailAPI);
+  API::GameSettingsApi::FillGameSettingsApi(&m_gameSettingsAPI);
   API::GameConsoleApi::FillGameConsoleApi(&m_gameConsoleAPI);
   API::FormattingApi::FillFormattingApi(&m_formattingAPI);
   API::GameLogApi::FillGameLogApi(&m_gameLogAPI);
@@ -627,6 +633,7 @@ void PluginManager::FillAPIs() {
   m_coreAPI.sound = &m_soundAPI;
   m_coreAPI.economy = &m_economyAPI;
   m_coreAPI.mail = &m_mailAPI;
+  m_coreAPI.gameSettings = &m_gameSettingsAPI;
   m_coreAPI.climate = &m_climateAPI;
   m_coreAPI.environment = &m_environmentAPI;
   m_coreAPI.json_writer = &m_jsonWriterAPI;

@@ -181,6 +181,21 @@
           "camera_window": {
             "title": "Câmera"
           },
+          "gameworld_window": {
+            "title": "Mundo do Jogo"
+          },
+          "climate_window": {
+            "title": "Clima & Tempo"
+          },
+          "sound_window": {
+            "title": "Sons (FMOD)"
+          },
+          "economy_window": {
+            "title": "Economia"
+          },
+          "gamesettings_window": {
+            "title": "Configurações do jogo"
+          },
           "info_window": {
             "title": "Informações do Ambiente"
           }
@@ -1456,6 +1471,38 @@
     "soundref_no_entries": "Nenhuma entrada SoundRef encontrada.",
     "soundref_origin": "Origem",
     "soundref_event": "Evento"
+  },
+  "gamesettings_window": {
+    "title": "Configurações do jogo",
+    "not_ready": "Serviço de configurações não pronto — offsets não encontrados.",
+    "search_hint": "Buscar configuração...",
+    "refresh": "Atualizar",
+    "only_changed": "Só alterados",
+    "set_all": "Aplicar todos (transitório)",
+    "save_all": "Salvar todos (config.cfg)",
+    "revert_all": "Reverter tudo",
+    "col_name": "Nome",
+    "col_value": "Valor",
+    "col_default": "Padrão",
+    "col_state": "Estado",
+    "col_actions": "Ações",
+    "set": "Aplicar",
+    "save": "Salvar",
+    "default": "Padrão",
+    "restore": "Voltar",
+    "filter": "Filtro",
+    "filter_all": "Todos",
+    "filter_changed": "Alterado",
+    "filter_locked": "Bloqueado",
+    "filter_differs": "Diferente do padrão",
+    "filter_saved": "Salvo nesta sessão",
+    "tip_set": "Aplicar - aplicar a configuração apenas nesta sessão de jogo; ao sair, o valor volta para o de config",
+    "tip_save": "Salvar - gravar o valor em config.cfg imediatamente; as próximas sessões o carregarão",
+    "tip_replace": "Substituir - gravar o valor em framework_settings.json; vale para todos os perfis, os plugins não poderão alterá-lo",
+    "tip_default": "Padrão - aplicar o valor padrão do jogo",
+    "tip_restore": "Restaurar - voltar ao valor lido de config no início da sessão",
+    "changed_by": "Alterado pelo plugin:",
+    "conflict": "Vários plugins alteram esta configuração. Use Substituir para escolher o valor."
   },
   "economy_window": {
     "title": "Economia",
