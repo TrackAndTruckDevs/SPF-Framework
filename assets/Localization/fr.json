@@ -1499,10 +1499,18 @@
     "tip_set": "Appliquer - appliquer le paramètre uniquement pour cette session ; à la sortie, la valeur reprend celle de config",
     "tip_save": "Enregistrer - écrire la valeur dans la configuration du jeu ; les prochaines sessions la chargeront. Les paramètres du profil sont écrits à la prochaine sauvegarde du profil par le jeu",
     "tip_replace": "Remplacer - écrire la valeur dans framework_settings.json ; s'applique à tous les profils, les plugins ne pourront pas la modifier",
+    "tip_unpin": "Annuler - retirer la valeur de framework_settings.json et rétablir la valeur du joueur",
     "tip_default": "Défaut - appliquer la valeur par défaut du jeu",
     "tip_restore": "Restaurer - revenir à la valeur lue dans config au début de la session",
     "changed_by": "Modifié par le plugin :",
-    "conflict": "Plusieurs plugins modifient ce réglage. Utilisez Remplacer pour choisir vous-même la valeur."
+    "conflict": "Plusieurs plugins modifient ce réglage. Utilisez Remplacer pour choisir vous-même la valeur.",
+    "state_changed_by": "Modifié par le plugin {} en {}, la valeur du joueur était {}",
+    "state_changed_you": "Modifié en {}, la valeur du joueur était {}",
+    "state_overwritten_by": "Écrasé par le plugin {} (était {})",
+    "state_overwritten_you": "Écrasé (était {})",
+    "plugin_overwrite_notice": "Le plugin **{}** a écrasé vos paramètres : {}",
+    "plugin_overwrite_more": ", … et {} autres",
+    "plugin_overwrite_hint": "Vérifiez l'onglet **Paramètres du jeu**."
   },
   "economy_window": {
     "title": "Économie",

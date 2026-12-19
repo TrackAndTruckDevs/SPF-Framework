@@ -1499,10 +1499,18 @@
     "tip_set": "Anwenden - Einstellung nur für diese Spielsitzung anwenden; beim Beenden wird der Wert aus config wiederhergestellt",
     "tip_save": "Speichern - Wert in die Spielkonfiguration schreiben; nächste Sitzungen laden ihn. Profileinstellungen werden geschrieben, wenn das Spiel das Profil das nächste Mal speichert",
     "tip_replace": "Ersetzen - Wert in framework_settings.json schreiben; gilt für alle Profile, Plugins können ihn nicht ändern",
+    "tip_unpin": "Aufheben - Wert aus framework_settings.json entfernen und den Spielerwert zurücksetzen",
     "tip_default": "Standard - Standardwert des Spiels anwenden",
     "tip_restore": "Zurücksetzen - zum beim Sitzungsstart aus config gelesenen Wert zurückkehren",
     "changed_by": "Geändert von Plugin:",
-    "conflict": "Mehrere Plugins ändern diese Einstellung. Mit Ersetzen legst du deinen eigenen Wert fest."
+    "conflict": "Mehrere Plugins ändern diese Einstellung. Mit Ersetzen legst du deinen eigenen Wert fest.",
+    "state_changed_by": "Von Plugin {} geändert auf {}, Spielerwert war {}",
+    "state_changed_you": "Geändert auf {}, Spielerwert war {}",
+    "state_overwritten_by": "Von Plugin {} überschrieben (war {})",
+    "state_overwritten_you": "Überschrieben (war {})",
+    "plugin_overwrite_notice": "Plugin **{}** hat Ihre Einstellungen überschrieben: {}",
+    "plugin_overwrite_more": ", … und {} weitere",
+    "plugin_overwrite_hint": "Prüfen Sie den Tab **Spiel-Einstellungen**."
   },
   "economy_window": {
     "title": "Wirtschaft",

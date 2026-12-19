@@ -53,6 +53,9 @@ class SettingOverrides {
   bool Pin(std::string_view name, const std::string& value);
   bool IsPinned(std::string_view name) const;
 
+  /** @brief Removes the pin and puts the player's value back. */
+  bool Unpin(std::string_view name);
+
   /** @brief Ends the overrides of profile settings: they belonged to the previous profile. */
   void ForgetProfile();
 
@@ -64,6 +67,9 @@ class SettingOverrides {
 
   /** @brief Owners of the temporary value, the one in effect last. */
   std::vector<std::string> OwnersOf(std::string_view name) const;
+
+  /** @brief The player's value that the temporary value replaced, when one applies. */
+  std::optional<std::string> OriginalOf(std::string_view name);
 
  private:
   struct Override {

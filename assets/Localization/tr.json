@@ -1499,10 +1499,18 @@
     "tip_set": "Uygula - ayarı yalnızca bu oyun oturumuna uygula; çıkışta değer config'deki haline döner",
     "tip_save": "Kaydet - değeri oyunun yapılandırmasına yaz; sonraki oturumlar bunu yükler. Profil ayarları, oyun profili bir sonraki kaydettiğinde yazılır",
     "tip_replace": "Değiştir - değeri framework_settings.json dosyasına yaz; tüm profiller için geçerlidir, eklentiler bunu değiştiremez",
+    "tip_unpin": "İptal - değeri framework_settings.json dosyasından kaldır ve oyuncunun değerini geri getir",
     "tip_default": "Varsayılan - oyunun varsayılan değerini uygula",
     "tip_restore": "Geri al - oturum başında config'den okunan değere dön",
     "changed_by": "Değiştiren eklenti:",
-    "conflict": "Birden fazla eklenti bu ayarı değiştiriyor. Değeri kendin seçmek için Değiştir'i kullan."
+    "conflict": "Birden fazla eklenti bu ayarı değiştiriyor. Değeri kendin seçmek için Değiştir'i kullan.",
+    "state_changed_by": "Eklenti tarafından {} olarak değiştirildi, oyuncunun değeri {} idi",
+    "state_changed_you": "{} olarak değiştirildi, oyuncunun değeri {} idi",
+    "state_overwritten_by": "Eklenti tarafından üzerine yazıldı (önceki değer {})",
+    "state_overwritten_you": "Üzerine yazıldı (önceki değer {})",
+    "plugin_overwrite_notice": "Eklenti **{}** ayarlarınızı ezdi: {}",
+    "plugin_overwrite_more": ", … ve {} tane daha",
+    "plugin_overwrite_hint": "**Oyun Ayarları** sekmesini kontrol edin."
   },
   "economy_window": {
     "title": "Ekonomi",

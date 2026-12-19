@@ -1499,10 +1499,18 @@
     "tip_set": "적용 - 이 게임 세션에만 설정을 적용합니다. 종료하면 config 값으로 돌아갑니다",
     "tip_save": "저장 - 값을 게임 설정 파일에 기록합니다. 다음 세션에서 로드됩니다. 프로필 설정은 게임이 다음에 프로필을 저장할 때 기록됩니다",
     "tip_replace": "교체 - 값을 framework_settings.json에 기록합니다. 모든 프로필에 적용되며 플러그인은 변경할 수 없습니다",
+    "tip_unpin": "취소 - framework_settings.json에서 값을 제거하고 플레이어 값으로 되돌립니다",
     "tip_default": "기본값 - 게임 기본값을 적용합니다",
     "tip_restore": "복원 - 세션 시작 시 config에서 읽은 값으로 돌아갑니다",
     "changed_by": "변경한 플러그인:",
-    "conflict": "여러 플러그인이 이 설정을 변경합니다. 교체로 값을 직접 지정하세요."
+    "conflict": "여러 플러그인이 이 설정을 변경합니다. 교체로 값을 직접 지정하세요.",
+    "state_changed_by": "플러그인이 {}을(를) {}(으)로 변경했습니다. 이전 플레이어 값: {}",
+    "state_changed_you": "{}을(를) {}(으)로 변경했습니다. 이전 플레이어 값: {}",
+    "state_overwritten_by": "플러그인이 덮어썼습니다 (이전 값: {})",
+    "state_overwritten_you": "덮어썼습니다 (이전 값: {})",
+    "plugin_overwrite_notice": "플러그인 **{}**이(가) 설정을 덮어썼습니다: {}",
+    "plugin_overwrite_more": ", … 외 {}개",
+    "plugin_overwrite_hint": "**게임 설정** 탭을 확인하세요."
   },
   "economy_window": {
     "title": "경제",

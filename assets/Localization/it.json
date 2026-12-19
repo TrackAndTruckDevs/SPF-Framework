@@ -1499,10 +1499,18 @@
     "tip_set": "Applica - applica l'impostazione solo per questa sessione di gioco; all'uscita il valore torna da config",
     "tip_save": "Salva - scrive il valore nella configurazione del gioco; le sessioni successive lo caricheranno. Le impostazioni del profilo vengono scritte al prossimo salvataggio del profilo da parte del gioco",
     "tip_replace": "Sostituisci - scrive il valore in framework_settings.json; vale per tutti i profili, i plugin non potranno modificarlo",
+    "tip_unpin": "Annulla - rimuovere il valore da framework_settings.json e ripristinare il valore del giocatore",
     "tip_default": "Predefinito - applica il valore predefinito del gioco",
     "tip_restore": "Ripristina - torna al valore letto da config all'avvio della sessione",
     "changed_by": "Modificato dal plugin:",
-    "conflict": "Più plugin modificano questa impostazione. Usa Sostituisci per scegliere tu il valore."
+    "conflict": "Più plugin modificano questa impostazione. Usa Sostituisci per scegliere tu il valore.",
+    "state_changed_by": "Cambiato dal plugin {} in {}, il valore del giocatore era {}",
+    "state_changed_you": "Cambiato in {}, il valore del giocatore era {}",
+    "state_overwritten_by": "Sovrascritto dal plugin {} (era {})",
+    "state_overwritten_you": "Sovrascritto (era {})",
+    "plugin_overwrite_notice": "Il plugin **{}** ha sovrascritto le tue impostazioni: {}",
+    "plugin_overwrite_more": ", … e altri {}",
+    "plugin_overwrite_hint": "Controlla la scheda **Impostazioni di gioco**."
   },
   "economy_window": {
     "title": "Economia",

@@ -85,10 +85,16 @@ class GameSettingsWindow : public BaseWindow {
   std::string m_locTipSet;
   std::string m_locTipSave;
   std::string m_locTipReplace;
+  std::string m_locTipUnpin;
   std::string m_locTipDefault;
   std::string m_locTipRestore;
   std::string m_locChangedBy;
   std::string m_locConflict;
+  // State-column phrases: who changed the value and what it was before.
+  std::string m_locStateChangedBy;
+  std::string m_locStateChangedYou;
+  std::string m_locStateOverwrittenBy;
+  std::string m_locStateOverwrittenYou;
 };
 
 }  // namespace SPF::UI

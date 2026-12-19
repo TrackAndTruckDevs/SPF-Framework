@@ -1,8 +1,11 @@
 #include "SPF/Data/GameData/GameSettings/ControlsCache.hpp"
 
+#include "SPF/Data/GameData/GameSettings/ControlsSiiParser.hpp"
+
 #include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <ios>
 #include <iterator>
 #include <string>
 #include <system_error>

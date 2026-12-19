@@ -3,6 +3,7 @@
 #include "SPF/Config/IConfigService.hpp"
 #include "SPF/Config/IConfigurable.hpp"
 #include "SPF/Core/InitializationReport.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
 #include "SPF/Events/PluginEvents.hpp"
 #include "SPF/Events/SystemEvents.hpp"
 #include "SPF/Input/InputEvents.hpp"
@@ -25,6 +26,7 @@
 #include "nlohmann/json_fwd.hpp"
 
 #include <cstddef>
+#include <chrono>
 #include <cstdint>
 #include <map>
 #include <memory>
@@ -161,6 +163,9 @@ class UIManager : public Config::IConfigurable {
 
   void ProcessTransitions();
 
+  /** @brief Drains buffered plugin game-settings overwrites and shows one batched warning. */
+  void ProcessPluginChangeNotices();
+
  private:
   struct TransitionState {
     int type = 0;
@@ -212,6 +217,11 @@ class UIManager : public Config::IConfigurable {
   std::shared_ptr<NotificationWindow> m_notificationWindow;
   std::unique_ptr<KeyCapturePopup> m_keyCapturePopup;
   std::unique_ptr<BindingDetailsPopup> m_bindingDetailsPopup;
+
+  // Plugin game-settings overwrites waiting to be reported as one notification per burst.
+  std::vector<Data::GameData::GameSettingsService::PluginChangeNotice> m_pendingPluginNotices;
+  std::chrono::steady_clock::time_point m_pluginNoticePendingSince{};   // When the current burst started.
+  std::chrono::steady_clock::time_point m_lastPluginNoticeArrival{};    // When the newest notice arrived.
 
   float m_uiScaleFactor = 1.0f;
   float m_lastAppliedScale = -1.0f;                 // Effective UI scale last applied to the ImGui style (-1: none yet).

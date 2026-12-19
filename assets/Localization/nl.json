@@ -1499,10 +1499,18 @@
     "tip_set": "Toepassen - pas de instelling alleen toe op deze gamesessie; bij afsluiten keert de waarde uit config terug",
     "tip_save": "Opslaan - schrijf de waarde naar de configuratie van het spel; volgende sessies laden deze. Profielinstellingen worden geschreven zodra het spel het profiel weer opslaat",
     "tip_replace": "Vervangen - schrijf de waarde naar framework_settings.json; geldt voor alle profielen, plugins kunnen dit niet wijzigen",
+    "tip_unpin": "Annuleren - verwijder de waarde uit framework_settings.json en zet de waarde van de speler terug",
     "tip_default": "Standaard - pas de standaardwaarde van het spel toe",
     "tip_restore": "Herstellen - keer terug naar de waarde die bij start uit config is gelezen",
     "changed_by": "Gewijzigd door plugin:",
-    "conflict": "Meerdere plugins wijzigen deze instelling. Gebruik Vervangen om zelf de waarde te kiezen."
+    "conflict": "Meerdere plugins wijzigen deze instelling. Gebruik Vervangen om zelf de waarde te kiezen.",
+    "state_changed_by": "Gewijzigd door plugin {} naar {}, de spelerwaarde was {}",
+    "state_changed_you": "Gewijzigd naar {}, de spelerwaarde was {}",
+    "state_overwritten_by": "Overschreven door plugin {} (was {})",
+    "state_overwritten_you": "Overschreven (was {})",
+    "plugin_overwrite_notice": "Plugin **{}** heeft je instellingen overschreven: {}",
+    "plugin_overwrite_more": ", … en {} meer",
+    "plugin_overwrite_hint": "Bekijk het tabblad **Spelinstellingen**."
   },
   "economy_window": {
     "title": "Economie",

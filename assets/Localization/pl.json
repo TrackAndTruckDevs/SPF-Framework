@@ -1499,10 +1499,18 @@
     "tip_set": "Zastosuj - zastosuj ustawienie tylko na czas sesji gry; przy wyjściu wartość wróci do wartości z config",
     "tip_save": "Zapisz - zapisz wartość w konfiguracji gry; kolejne sesje ją wczytają. Ustawienia profilu zostaną zapisane przy następnym zapisie profilu przez grę",
     "tip_replace": "Zastąp - zapisz wartość do framework_settings.json; działa na wszystkie profile, wtyczki nie będą mogły jej zmienić",
+    "tip_unpin": "Anuluj - usuń wartość z framework_settings.json i przywróć wartość gracza",
     "tip_default": "Domyślne - zastosuj domyślną wartość gry",
     "tip_restore": "Przywróć - wróć do wartości odczytanej z config na starcie sesji",
     "changed_by": "Zmienione przez wtyczkę:",
-    "conflict": "Kilka wtyczek zmienia to ustawienie. Użyj Zastąp, aby samodzielnie wybrać wartość."
+    "conflict": "Kilka wtyczek zmienia to ustawienie. Użyj Zastąp, aby samodzielnie wybrać wartość.",
+    "state_changed_by": "Zmieniono przez wtyczkę {} na {}, wartość gracza wynosiła {}",
+    "state_changed_you": "Zmieniono na {}, wartość gracza wynosiła {}",
+    "state_overwritten_by": "Nadpisane przez wtyczkę {} (było {})",
+    "state_overwritten_you": "Nadpisane (było {})",
+    "plugin_overwrite_notice": "Wtyczka **{}** nadpisała twoje ustawienia: {}",
+    "plugin_overwrite_more": ", … i jeszcze {}",
+    "plugin_overwrite_hint": "Sprawdź kartę **Ustawienia gry**."
   },
   "economy_window": {
     "title": "Ekonomia",

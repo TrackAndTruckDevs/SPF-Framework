@@ -82,6 +82,37 @@ void RenderChange(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
   if (ui->UI_Button("Restore the player's value", 0, 0)) settings->GSet_Restore(PLUGIN_NAME, "g_mph");
 }
 
+/**
+ * Permanent change: writes the value into the game's config.cfg (SPF_GSET_SCOPE_CONFIG),
+ * so the next session loads it. Used to verify the Game Settings window tooltips.
+ */
+float s_musicVolume = 0.0f;
+bool s_musicVolumeLoaded = false;
+const char* s_musicVolumeStatus = "";
+
+void RenderWriteConfig(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
+  if (!s_musicVolumeLoaded) {
+    s_musicVolumeLoaded = settings->GSet_GetFloat("s_ui_music_volume", &s_musicVolume);
+    if (!s_musicVolumeLoaded) {
+      ui->UI_TextDisabled("s_ui_music_volume cannot be read.");
+      return;
+    }
+  }
+
+  ui->UI_Text(("Current value: " + ReadText(settings, "s_ui_music_volume")).c_str());
+  ui->UI_InputFloat("New value", &s_musicVolume, 0.01f, 0.1f, "%.3f", SPF_INPUT_TEXT_FLAG_NONE);
+
+  if (!settings->GSet_CanSet(PLUGIN_NAME, "s_ui_music_volume")) {
+    ui->UI_TextDisabled("Not available: unsupported game version, or the player decided this value.");
+    return;
+  }
+  if (ui->UI_Button("Write to config.cfg", 0, 0)) {
+    const bool ok = settings->GSet_SetFloat(PLUGIN_NAME, "s_ui_music_volume", s_musicVolume, SPF_GSET_SCOPE_CONFIG);
+    s_musicVolumeStatus = ok ? "Written to config.cfg." : "Refused: see GSet_CanSet.";
+  }
+  if (s_musicVolumeStatus[0] != '\0') ui->UI_Text(s_musicVolumeStatus);
+}
+
 void RefreshRows(const SPF_GameSettings_API* settings, double now) {
   if (s_listedCategory == s_category && now - s_listedAt < 1.0) return;
   s_listedCategory = s_category;
@@ -129,6 +160,8 @@ void RenderGameSettingsTab(SPF_UI_API* ui, void* user_data) {
   RenderRequirement(ui, settings);
   ui->UI_SeparatorText("Change a setting for this session");
   RenderChange(ui, settings);
+  ui->UI_SeparatorText("Write a setting to config.cfg");
+  RenderWriteConfig(ui, settings);
   ui->UI_SeparatorText("Look up a setting");
   RenderLookup(ui, settings);
   ui->UI_SeparatorText("Browse");

@@ -1499,10 +1499,18 @@
     "tip_set": "Apply - apply the setting for this game session only; on exit it reverts to the value from config",
     "tip_save": "Save - write the value to the game's configuration; future sessions load it. Profile settings are written the next time the game saves the profile",
     "tip_replace": "Override - write the value to framework_settings.json; applies to all profiles and plugins cannot change it",
+    "tip_unpin": "Cancel - remove the value from framework_settings.json and put the player's value back",
     "tip_default": "Default - apply the game's default value for this setting",
     "tip_restore": "Restore - return to the value read from config at session start",
     "changed_by": "Changed by plugin:",
-    "conflict": "Several plugins change this setting. Use Override to choose the value yourself."
+    "conflict": "Several plugins change this setting. Use Override to choose the value yourself.",
+    "state_changed_by": "Changed by plugin {} to {}, the player's value was {}",
+    "state_changed_you": "Changed to {}, the player's value was {}",
+    "state_overwritten_by": "Overwritten by plugin {} (was {})",
+    "state_overwritten_you": "Overwritten (was {})",
+    "plugin_overwrite_notice": "Plugin **{}** overwrote your settings: {}",
+    "plugin_overwrite_more": ", … and {} more",
+    "plugin_overwrite_hint": "Check the **Game Settings** tab."
   },
   "economy_window": {
     "title": "Economy",

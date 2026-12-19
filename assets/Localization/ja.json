@@ -1499,10 +1499,18 @@
     "tip_set": "適用 - 設定をこのゲームセッションのみに適用します。終了時は config の値に戻ります",
     "tip_save": "保存 - 値をゲームの設定ファイルに書き込みます。次のセッションから読み込まれます。プロフィールの設定は、ゲームが次にプロフィールを保存するときに書き込まれます",
     "tip_replace": "置換 - 値を framework_settings.json に書き込みます。全プロファイルに適用され、プラグインは変更できません",
+    "tip_unpin": "取り消し - framework_settings.json から値を削除し、プレイヤーの値に戻します",
     "tip_default": "デフォルト - ゲームのデフォルト値を適用します",
     "tip_restore": "復元 - セッション開始時に config から読んだ値に戻します",
     "changed_by": "変更したプラグイン:",
-    "conflict": "複数のプラグインがこの設定を変更しています。「置換」で値を自分で固定できます。"
+    "conflict": "複数のプラグインがこの設定を変更しています。「置換」で値を自分で固定できます。",
+    "state_changed_by": "プラグイン {} が {} に変更しました。元のプレイヤー値: {}",
+    "state_changed_you": "{} に変更しました。元のプレイヤー値: {}",
+    "state_overwritten_by": "プラグイン {} が上書きしました（元の値: {}）",
+    "state_overwritten_you": "上書きしました（元の値: {}）",
+    "plugin_overwrite_notice": "プラグイン **{}** が設定を上書きしました: {}",
+    "plugin_overwrite_more": "（他 {} 件）",
+    "plugin_overwrite_hint": "**ゲーム設定**タブを確認してください。"
   },
   "economy_window": {
     "title": "経済",

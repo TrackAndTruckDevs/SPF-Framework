@@ -6,6 +6,8 @@
 #include "SPF/SPF_API/SPF_Icons.h"
 #include "SPF/UI/BaseWindow.hpp"
 
+#include "fmt/base.h"
+#include "fmt/format.h"
 #include "imgui.h"
 
 #include <cctype>
@@ -14,6 +16,7 @@
 #include <cstring>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace SPF::UI {
 using namespace Localization;
@@ -72,10 +75,15 @@ void GameSettingsWindow::RefreshLocalization() {
   m_locTipSet = loc.Get("gamesettings_window.tip_set");
   m_locTipSave = loc.Get("gamesettings_window.tip_save");
   m_locTipReplace = loc.Get("gamesettings_window.tip_replace");
+  m_locTipUnpin = loc.Get("gamesettings_window.tip_unpin");
   m_locTipDefault = loc.Get("gamesettings_window.tip_default");
   m_locTipRestore = loc.Get("gamesettings_window.tip_restore");
   m_locChangedBy = loc.Get("gamesettings_window.changed_by");
   m_locConflict = loc.Get("gamesettings_window.conflict");
+  m_locStateChangedBy = loc.Get("gamesettings_window.state_changed_by");
+  m_locStateChangedYou = loc.Get("gamesettings_window.state_changed_you");
+  m_locStateOverwrittenBy = loc.Get("gamesettings_window.state_overwritten_by");
+  m_locStateOverwrittenYou = loc.Get("gamesettings_window.state_overwritten_you");
 }
 
 void GameSettingsWindow::EnsureRefresh() {
@@ -247,10 +255,10 @@ void GameSettingsWindow::RenderContent() {
                         ImVec2(0.0f, -logHeight))) {
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn(m_locColName.c_str(), ImGuiTableColumnFlags_WidthStretch, 4.0f);
-    ImGui::TableSetupColumn(m_locColValue.c_str(), ImGuiTableColumnFlags_WidthStretch, 3.0f);
-    ImGui::TableSetupColumn(m_locColDefault.c_str(), ImGuiTableColumnFlags_WidthStretch, 3.0f);
-    ImGui::TableSetupColumn(m_locColState.c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
-    ImGui::TableSetupColumn(m_locColActions.c_str(), ImGuiTableColumnFlags_WidthStretch, 2.0f);
+    ImGui::TableSetupColumn(m_locColValue.c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+    ImGui::TableSetupColumn(m_locColDefault.c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+    ImGui::TableSetupColumn(m_locColState.c_str(), ImGuiTableColumnFlags_WidthStretch, 4.0f);
+    ImGui::TableSetupColumn(m_locColActions.c_str(), ImGuiTableColumnFlags_WidthStretch, 1.5f);
     ImGui::TableHeadersRow();
 
     for (size_t i = 0; i < m_items.size(); ++i) {
@@ -311,7 +319,21 @@ void GameSettingsWindow::RenderContent() {
       if (item.readOnly) {
         ImGui::TextDisabled("RO");
       } else if (overridden) {
-        ImGui::TextColored(kMarkerTransient, "OVR");
+        // Who changed the value, and what the player's value was before it.
+        const std::vector<std::string> owners = svc.GetOverrideOwners(item.name);
+        const std::string owner = owners.empty() ? std::string() : owners.back();
+        const std::string previous = svc.OriginalValueOf(item.name).value_or(item.defaultValue);
+        const std::string text = owner.empty()
+                                     ? fmt::format(fmt::runtime(m_locStateChangedYou), item.value, previous)
+                                     : fmt::format(fmt::runtime(m_locStateChangedBy), owner, item.value, previous);
+        ImGui::TextColored(kMarkerTransient, "%s", text.c_str());
+      } else if (savedBy) {
+        // Written to the config this session: who did it and what was there before.
+        const std::string previous = svc.SavedPrevious(item.name).value_or(item.defaultValue);
+        const std::string text = savedBy->empty()
+                                     ? fmt::format(fmt::runtime(m_locStateOverwrittenYou), previous)
+                                     : fmt::format(fmt::runtime(m_locStateOverwrittenBy), *savedBy, previous);
+        ImGui::TextColored(kMarkerSaved, "%s", text.c_str());
       } else if (pending) {
         ImGui::TextColored(ImVec4(1.0f, 0.9f, 0.3f, 1.0f), "EDIT");
       }
@@ -357,6 +379,18 @@ void GameSettingsWindow::RenderContent() {
           }
         }
         ImGui::SetItemTooltip("%s", m_locTipReplace.c_str());
+        if (locked) {
+          ImGui::SameLine();
+          if (ImGui::SmallButton((ICON_FA_XMARK "##x_" + item.name).c_str())) {
+            if (svc.ClearFrameworkOverride(item.name.c_str())) {
+              PushLog("UNPIN " + item.name + " removed from framework_settings.json");
+              m_needsRefresh = true;
+            } else {
+              PushLog("UNPIN FAILED: " + item.name);
+            }
+          }
+          ImGui::SetItemTooltip("%s", m_locTipUnpin.c_str());
+        }
         if (!locked) {
           ImGui::SameLine();
           if (ImGui::SmallButton((ICON_FA_ARROW_ROTATE_LEFT "##d_" + item.name).c_str())) {

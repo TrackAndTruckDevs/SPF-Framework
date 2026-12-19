@@ -1,6 +1,8 @@
 #include "SPF/Data/GameData/GameSettings/SettingCategories.hpp"
 
+#include "SPF/Data/GameData/GameSettings/ControlsSiiParser.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingValue.hpp"
+#include "SPF/SPF_API/SPF_GameSettings_API.h"
 
 #include <algorithm>
 #include <iterator>

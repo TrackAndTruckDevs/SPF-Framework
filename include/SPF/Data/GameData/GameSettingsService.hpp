@@ -1,12 +1,14 @@
 #pragma once
 
 #include "SPF/Data/GameData/GameSettings/ControlsCache.hpp"
+#include "SPF/Data/GameData/GameSettings/ControlsSiiParser.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingList.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingOverrides.hpp"
 #include "SPF/SPF_API/SPF_GameSettings_API.h"
 
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -101,17 +103,38 @@ class GameSettingsService {
   bool SetFrameworkOverride(std::string_view name, const std::string& value);
   bool IsFrameworkLocked(std::string_view name);
 
+  /** @brief Removes the pin from framework_settings.json and puts the player's value back. */
+  bool ClearFrameworkOverride(std::string_view name);
+
   /** @brief Names with a session value. */
   std::vector<std::string> GetOverrideNames();
   /** @brief Owners of the session value, the one in effect last. */
   std::vector<std::string> GetOverrideOwners(std::string_view name);
   /** @brief Who last saved this setting during this session, or nullopt. */
   std::optional<std::string> SavedBy(std::string_view name);
+  /** @brief Value this setting had right before the last save of this session. */
+  std::optional<std::string> SavedPrevious(std::string_view name);
+  /** @brief The player's value that the current temporary override replaced. */
+  std::optional<std::string> OriginalValueOf(std::string_view name);
   /** @brief True when the game saves this setting with the profile, not in the global config.cfg. */
   bool IsProfileSetting(std::string_view name);
 
   /** @brief Writes every setting to the framework log. */
   void LogAllSettings();
+
+  /** @brief A change a plugin made to a game setting, buffered for the UI to report. */
+  struct PluginChangeNotice {
+    std::string plugin;
+    std::string name;
+    std::string oldValue;
+    std::string newValue;
+  };
+
+  /**
+   * @brief Returns (and clears) the plugin change notices recorded since the last call.
+   * @details The UI drains this once per frame, so a burst of plugin writes becomes one notification.
+   */
+  std::vector<PluginChangeNotice> DrainPluginChangeNotices();
 
  private:
   GameSettingsService() = default;
@@ -136,6 +159,8 @@ class GameSettingsService {
   std::optional<GameSettings::SettingList> m_memory;
   std::optional<GameSettings::SettingOverrides> m_overrides;
   std::map<std::string, std::string, std::less<>> m_savedBy;
+  std::map<std::string, std::string, std::less<>> m_savedPrev;  // name -> value before that save.
+  std::vector<PluginChangeNotice> m_pluginChangeNotices;  // plugin overwrites waiting for the UI to report them.
   std::filesystem::path m_profileDir;
 
   uintptr_t m_saveAddr = 0;

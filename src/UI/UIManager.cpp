@@ -3,8 +3,9 @@
 #include "SPF/Config/IConfigService.hpp"
 #include "SPF/Core/InitializationReport.hpp"
 #include "SPF/Data/GameData/ClimateService.hpp"
-#include "SPF/Data/GameData/GameWorldService.hpp"
 #include "SPF/Data/GameData/EconomyService.hpp"
+#include "SPF/Data/GameData/GameSettingsService.hpp"
+#include "SPF/Data/GameData/GameWorldService.hpp"
 #include "SPF/Data/GameData/SoundService.hpp"
 #include "SPF/Events/EventManager.hpp"
 #include "SPF/Events/PluginEvents.hpp"
@@ -30,6 +31,7 @@
 #include "SPF/UI/BindingDetailsPopup.hpp"
 #include "SPF/UI/CameraWindow.hpp"   // Added for CameraWindow creation
 #include "SPF/UI/ClimateWindow.hpp"  // Added for ClimateWindow creation
+#include "SPF/UI/EconomyWindow.hpp"  // Added for EconomyWindow creation
 #include "SPF/UI/Fonts/FontAwesome7.h"
 #include "SPF/UI/Fonts/FontAwesome7Brands.h"
 #include "SPF/UI/Fonts/NotoSansBold.h"
@@ -41,11 +43,9 @@
 #include "SPF/UI/Fonts/NotoSansRegular.h"
 #include "SPF/UI/Fonts/NotoSansSCRegular.h"
 #include "SPF/UI/Fonts/RobotoMonoRegular.h"
-#include "SPF/UI/ToolsWindow.hpp"  // Added for ToolsWindow creation
-#include "SPF/UI/EconomyWindow.hpp"     // Added for EconomyWindow creation
 #include "SPF/UI/GameSettingsWindow.hpp"  // Added for GameSettingsWindow creation
-#include "SPF/UI/GameWorldWindow.hpp"    // Added for GameWorldWindow creation
-#include "SPF/UI/HooksWindow.hpp"        // Added for HooksWindow creation
+#include "SPF/UI/GameWorldWindow.hpp"     // Added for GameWorldWindow creation
+#include "SPF/UI/HooksWindow.hpp"         // Added for HooksWindow creation
 #include "SPF/UI/IMESupport.hpp"
 #include "SPF/UI/InfoWindow.hpp"  // Added for InfoWindow creation
 #include "SPF/UI/KeyCapturePopup.hpp"
@@ -59,6 +59,7 @@
 #include "SPF/UI/SettingsWindow.hpp"   // Required for dynamic_cast
 #include "SPF/UI/SoundWindow.hpp"      // Added for SoundWindow creation
 #include "SPF/UI/TelemetryWindow.hpp"  // Added for TelemetryWindow creation
+#include "SPF/UI/ToolsWindow.hpp"      // Added for ToolsWindow creation
 #include "SPF/UI/UISounds.hpp"
 #include "SPF/UI/UIStyle.hpp"
 #include "SPF/UI/WelcomeWindow.hpp"  // Added for WelcomeWindow creation
@@ -71,17 +72,22 @@
 
 #include <algorithm>
 #include <cassert>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <fstream>
 #include <ios>
+#include <libloaderapi.h>
 #include <map>
 #include <memory>
+#include <minwindef.h>
 #include <string>
 #include <utility>
 #include <vector>
+#include <windef.h>
+#include <wingdi.h>
 
 namespace SPF::UI {
 using namespace SPF::Logging;
@@ -573,8 +579,14 @@ void UIManager::Update() {
           DEVMODEA mode{};
           mode.dmSize = sizeof(mode);
           if (monitor && GetMonitorInfoA(monitor, &info) && EnumDisplaySettingsA(info.szDevice, ENUM_CURRENT_SETTINGS, &mode)) {
-            logger->Info("Display diagnostics: client {}x{}, monitor rect {}x{}, monitor mode {}x{}, window DPI {}", client.right - client.left, client.bottom - client.top,
-                         info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top, mode.dmPelsWidth, mode.dmPelsHeight, GetWindowDpi(hwnd));
+            logger->Info("Display diagnostics: client {}x{}, monitor rect {}x{}, monitor mode {}x{}, window DPI {}",
+                         client.right - client.left,
+                         client.bottom - client.top,
+                         info.rcMonitor.right - info.rcMonitor.left,
+                         info.rcMonitor.bottom - info.rcMonitor.top,
+                         mode.dmPelsWidth,
+                         mode.dmPelsHeight,
+                         GetWindowDpi(hwnd));
           }
         }
       } else {
@@ -640,6 +652,54 @@ void UIManager::Update() {
       }
     }
     m_fontAtlasRebuildPending = false;
+  }
+
+  ProcessPluginChangeNotices();
+}
+
+void UIManager::ProcessPluginChangeNotices() {
+  auto notices = Data::GameData::GameSettingsService::GetInstance().DrainPluginChangeNotices();
+  if (!notices.empty()) {
+    if (m_pendingPluginNotices.empty()) m_pluginNoticePendingSince = std::chrono::steady_clock::now();
+    m_lastPluginNoticeArrival = std::chrono::steady_clock::now();
+    m_pendingPluginNotices.insert(m_pendingPluginNotices.end(), notices.begin(), notices.end());
+  }
+  if (m_pendingPluginNotices.empty()) return;
+
+  // One notification per burst: flush once the writer goes quiet for half a second, or after
+  // three seconds of continuous writes, so a per-frame writer cannot spam the stack.
+  const auto now = std::chrono::steady_clock::now();
+  const bool quiet = now - m_lastPluginNoticeArrival >= std::chrono::milliseconds(500);
+  const bool capped = now - m_pluginNoticePendingSince >= std::chrono::seconds(3);
+  if (!quiet && !capped) return;
+
+  std::map<std::string, std::vector<std::string>> byPlugin;
+  for (const auto& notice : m_pendingPluginNotices) byPlugin[notice.plugin].push_back(notice.name);
+  m_pendingPluginNotices.clear();
+
+  auto& loc = Localization::LocalizationManager::GetInstance();
+  for (const auto& [plugin, names] : byPlugin) {
+    constexpr size_t kMaxListed = 5;
+    const size_t shown = names.size() < kMaxListed ? names.size() : kMaxListed;
+    std::string list;
+    for (size_t i = 0; i < shown; ++i) {
+      if (i > 0) list += ", ";
+      list += names[i];
+    }
+    if (names.size() > shown) {
+      const auto extra = names.size() - shown;
+      list += loc.GetFormatted("framework", "gamesettings_window.plugin_overwrite_more", extra);
+    }
+    std::string message = loc.GetFormatted("framework", "gamesettings_window.plugin_overwrite_notice", plugin, list);
+    message += ' ';
+    message += loc.Get("framework", "gamesettings_window.plugin_overwrite_hint");
+
+    SPF_Notification_Params params{};
+    params.message = message.c_str();
+    params.type = SPF_NOTIFICATION_WARNING;
+    params.mode = SPF_NOTIF_MODE_STACK;
+    params.duration = 8.0f;
+    ShowNotificationEx(&params);
   }
 }
 

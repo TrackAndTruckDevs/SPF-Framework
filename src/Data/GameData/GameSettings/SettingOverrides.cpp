@@ -1,10 +1,11 @@
 #include "SPF/Data/GameData/GameSettings/SettingOverrides.hpp"
 
+#include "SPF/Data/GameData/GameSettings/SettingList.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingValue.hpp"
 
 #include <algorithm>
 #include <functional>
-#include <iterator>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -114,6 +115,15 @@ bool SettingOverrides::IsPinned(std::string_view name) const {
   return found != m_entries.end() && found->second.pinned;
 }
 
+bool SettingOverrides::Unpin(std::string_view name) {
+  Override* entry = Find(name);
+  if (!entry || !entry->pinned) return false;
+  if (!Apply(name, entry->original, *entry)) return false;
+  entry->pinned = false;
+  Keep(name);
+  return true;
+}
+
 void SettingOverrides::ForgetProfile() {
   std::erase_if(m_entries, [&](auto& item) {
     const auto file = m_settings.FileOf(item.first);
@@ -150,6 +160,11 @@ std::vector<std::string> SettingOverrides::Names() {
   }
   std::erase_if(names, [&](const std::string& name) { return Find(name) == nullptr; });
   return names;
+}
+
+std::optional<std::string> SettingOverrides::OriginalOf(std::string_view name) {
+  Override* entry = Find(name);
+  return entry ? std::optional(entry->original) : std::nullopt;
 }
 
 std::vector<std::string> SettingOverrides::OwnersOf(std::string_view name) const {

@@ -2,14 +2,17 @@
 
 #include "SPF/Config/IConfigService.hpp"
 #include "SPF/Data/GameData/Finders/GameSettingsDataFinder.hpp"
+#include "SPF/Data/GameData/GameSettings/ControlsSiiParser.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingCategories.hpp"
+#include "SPF/Data/GameData/GameSettings/SettingList.hpp"
 #include "SPF/Data/GameData/GameSettings/SettingValue.hpp"
+#include "SPF/Logging/Logger.hpp"
 #include "SPF/Logging/LoggerFactory.hpp"
+#include "SPF/SPF_API/SPF_GameSettings_API.h"
 #include "SPF/System/PathManager.hpp"
 #include "SPF/Utils/Windows.hpp"  // IWYU pragma: keep
 
-#include <MinHook.h>
-#include <nlohmann/json.hpp>
+#include "nlohmann/json_fwd.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -17,6 +20,7 @@
 #include <filesystem>
 #include <map>
 #include <memory>
+#include <MinHook.h>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -98,6 +102,8 @@ void GameSettingsService::Shutdown() {
   }
   RemoveSaveHook();
   m_savedBy.clear();
+  m_savedPrev.clear();
+  m_pluginChangeNotices.clear();
   m_profileDir.clear();
   m_configService = nullptr;
   m_active = false;
@@ -203,7 +209,11 @@ bool GameSettingsService::Set(std::string_view name, const std::string& value, b
   if (permanent) {
     m_overrides->Keep(name);
     m_savedBy.insert_or_assign(std::string(ClampName(name)), std::string(owner));
+    m_savedPrev.insert_or_assign(std::string(ClampName(name)), before);
     if (*file == SettingFile::Global) SaveGlobalConfig();
+  }
+  if (owner != kPlayer && before != value) {
+    m_pluginChangeNotices.push_back({std::string(owner), std::string(name), before, value});
   }
   if (before != value || permanent) Log()->Info("'{}' = \"{}\" (was \"{}\") from {}, {}.", name, value, before, Describe(owner), permanent ? "saved" : "for this session");
   return true;
@@ -219,7 +229,9 @@ int GameSettingsService::SaveAll() {
     const auto file = m_memory->FileOf(name);
     const auto owners = m_overrides->OwnersOf(name);
     if (!file || owners.empty() || owners.back() != kPlayer) continue;
+    const std::string previous = m_overrides->OriginalOf(name).value_or("");
     m_overrides->Keep(name);
+    m_savedPrev.insert_or_assign(name, previous);
     m_savedBy.insert_or_assign(name, std::string(kPlayer));
     saveGlobal |= *file == SettingFile::Global;
     ++saved;
@@ -263,6 +275,7 @@ bool GameSettingsService::SetFrameworkOverride(std::string_view name, const std:
   m_configService->SetValue("framework", std::string(kPinnedKey) + "." + key, nlohmann::ordered_json(value));
   m_configService->SaveComponentConfig("framework");
   m_savedBy.erase(key);
+  m_savedPrev.erase(key);
   Log()->Info("'{}' = \"{}\" is pinned in framework_settings.json.", key, value);
   return true;
 }
@@ -270,6 +283,26 @@ bool GameSettingsService::SetFrameworkOverride(std::string_view name, const std:
 bool GameSettingsService::IsFrameworkLocked(std::string_view name) {
   std::scoped_lock lock(m_mutex);
   return m_overrides && m_overrides->IsPinned(name);
+}
+
+bool GameSettingsService::ClearFrameworkOverride(std::string_view name) {
+  std::scoped_lock lock(m_mutex);
+  if (!m_configService) return false;
+
+  const std::string key(ClampName(name));
+  const std::string path = std::string(kPinnedKey) + "." + key;
+  if (m_overrides && m_overrides->IsPinned(name)) {
+    if (!m_overrides->Unpin(name)) {
+      Log()->Warn("'{}' could not be unpinned.", name);
+      return false;
+    }
+  } else if (!m_configService->HasKey("framework", path)) {
+    return false;
+  }
+  m_configService->RemoveKey("framework", path);
+  m_configService->SaveComponentConfig("framework");
+  Log()->Info("'{}' was removed from framework_settings.json.", key);
+  return true;
 }
 
 std::vector<std::string> GameSettingsService::GetOverrideNames() {
@@ -286,6 +319,18 @@ std::optional<std::string> GameSettingsService::SavedBy(std::string_view name) {
   std::scoped_lock lock(m_mutex);
   const auto found = m_savedBy.find(ClampName(name));
   return found != m_savedBy.end() ? std::optional(found->second) : std::nullopt;
+}
+
+std::optional<std::string> GameSettingsService::SavedPrevious(std::string_view name) {
+  std::scoped_lock lock(m_mutex);
+  const auto found = m_savedPrev.find(ClampName(name));
+  return found != m_savedPrev.end() ? std::optional(found->second) : std::nullopt;
+}
+
+std::optional<std::string> GameSettingsService::OriginalValueOf(std::string_view name) {
+  std::scoped_lock lock(m_mutex);
+  if (!m_overrides) return std::nullopt;
+  return m_overrides->OriginalOf(name);
 }
 
 bool GameSettingsService::IsProfileSetting(std::string_view name) {
@@ -321,6 +366,13 @@ void GameSettingsService::LogAllSettings() {
     logger->Debug("  {} = \"{}\" [default \"{}\"] [{}]{}", name, ReadMemory(name).value_or(""), m_memory->ReadDefault(name).value_or(""), typeName(m_memory->TypeOf(name)), m_memory->IsReadOnly(name) ? " (read-only)" : "");
   }
   logger->Info("<<<--------------------------------------------------->>>");
+}
+
+std::vector<GameSettingsService::PluginChangeNotice> GameSettingsService::DrainPluginChangeNotices() {
+  std::scoped_lock lock(m_mutex);
+  std::vector<PluginChangeNotice> notices;
+  notices.swap(m_pluginChangeNotices);
+  return notices;
 }
 
 bool GameSettingsService::HookedSave(void* stream, int32_t file) {

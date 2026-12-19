@@ -1499,10 +1499,18 @@
     "tip_set": "Použít - použít nastavení jen na tento herní seanci; při ukončení se hodnota vrátí z config",
     "tip_save": "Uložit - zapsat hodnotu do konfigurace hry; další seance ji načtou. Nastavení profilu se zapíšou, až hra příště uloží profil",
     "tip_replace": "Nahradit - zapsat hodnotu do framework_settings.json; platí pro všechny profily, pluginy ji nebudou moci změnit",
+    "tip_unpin": "Zrušit - odebrat hodnotu z framework_settings.json a vrátit hodnotu hráče",
     "tip_default": "Výchozí - použít výchozí herní hodnotu",
     "tip_restore": "Obnovit - vrátit se k hodnotě načtené z config na začátku seance",
     "changed_by": "Změnil plugin:",
-    "conflict": "Toto nastavení mění více pluginů. Pomocí Nahradit vyberete vlastní hodnotu."
+    "conflict": "Toto nastavení mění více pluginů. Pomocí Nahradit vyberete vlastní hodnotu.",
+    "state_changed_by": "Změněno pluginem {} na {}, hodnota hráče byla {}",
+    "state_changed_you": "Změněno na {}, hodnota hráče byla {}",
+    "state_overwritten_by": "Přepsáno pluginem {} (bylo {})",
+    "state_overwritten_you": "Přepsáno (bylo {})",
+    "plugin_overwrite_notice": "Plugin **{}** přepsal vaše nastavení: {}",
+    "plugin_overwrite_more": ", … a ještě {}",
+    "plugin_overwrite_hint": "Zkontrolujte záložku **Nastavení hry**."
   },
   "economy_window": {
     "title": "Ekonomika",

@@ -1,5 +1,6 @@
 #include "SPF/Data/GameData/GameSettings/ControlsSiiParser.hpp"
 
+#include <cstddef>
 #include <optional>
 #include <string>
 #include <string_view>
