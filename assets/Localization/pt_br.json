@@ -1497,7 +1497,7 @@
     "filter_differs": "Diferente do padrão",
     "filter_saved": "Salvo nesta sessão",
     "tip_set": "Aplicar - aplicar a configuração apenas nesta sessão de jogo; ao sair, o valor volta para o de config",
-    "tip_save": "Salvar - gravar o valor em config.cfg imediatamente; as próximas sessões o carregarão",
+    "tip_save": "Salvar - gravar o valor na configuração do jogo; as próximas sessões o carregarão. As configurações do perfil são gravadas na próxima vez que o jogo salvar o perfil",
     "tip_replace": "Substituir - gravar o valor em framework_settings.json; vale para todos os perfis, os plugins não poderão alterá-lo",
     "tip_default": "Padrão - aplicar o valor padrão do jogo",
     "tip_restore": "Restaurar - voltar ao valor lido de config no início da sessão",

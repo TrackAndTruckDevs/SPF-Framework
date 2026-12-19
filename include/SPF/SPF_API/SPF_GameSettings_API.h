@@ -29,7 +29,7 @@
  * ================================================================================================
  * CHANGING A SETTING
  * ================================================================================================
- * The player always comes first. Use SPF_GSET_SCOPE_SESSION: the value applies at once, never
+ * The player always comes first. Use SPF_GSET_SCOPE_SESSION: the value is set at once, never
  * reaches the player's files, and the player's value comes back when the plugin is unloaded or
  * the game exits. SPF_GSET_SCOPE_CONFIG replaces the player's own value for good: use it only
  * when the player asked for it.
@@ -39,6 +39,10 @@
  * player's choice stands: do not set the value again every frame.
  *
  * Only settings in game memory (GSet_IsLive) can be changed, from OnGameWorldReady on.
+ *
+ * The value changes at once, but it only has an effect when the game reads it again: at once for
+ * g_mph, at startup for some graphics options. Setting g_mirrors alone does not show the mirrors.
+ * Check in game that a setting has the effect you expect.
  *
  * ================================================================================================
  * USAGE EXAMPLE
@@ -178,7 +182,7 @@ typedef struct SPF_GameSettings_API {
   bool (*GSet_CanSet)(const char* pluginName, const char* name);
 
   /**
-   * @brief Changes a setting. It applies at once.
+   * @brief Changes a setting. The effect shows when the game reads the setting again.
    * @param pluginName Name of the calling plugin.
    * @param name Native setting name.
    * @param value New value. It is not checked against the range the Options menu allows.

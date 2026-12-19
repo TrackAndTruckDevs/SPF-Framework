@@ -1497,7 +1497,7 @@
     "filter_differs": "Differs from default",
     "filter_saved": "Saved this session",
     "tip_set": "Apply - apply the setting for this game session only; on exit it reverts to the value from config",
-    "tip_save": "Save - immediately write the value to config; future sessions load it",
+    "tip_save": "Save - write the value to the game's configuration; future sessions load it. Profile settings are written the next time the game saves the profile",
     "tip_replace": "Override - write the value to framework_settings.json; applies to all profiles and plugins cannot change it",
     "tip_default": "Default - apply the game's default value for this setting",
     "tip_restore": "Restore - return to the value read from config at session start",

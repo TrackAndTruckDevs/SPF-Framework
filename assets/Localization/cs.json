@@ -1497,7 +1497,7 @@
     "filter_differs": "Lší se od výchozího",
     "filter_saved": "Uloženo v této relaci",
     "tip_set": "Použít - použít nastavení jen na tento herní seanci; při ukončení se hodnota vrátí z config",
-    "tip_save": "Uložit - okamžitě zapsat hodnotu do config.cfg; další seance ji načtou",
+    "tip_save": "Uložit - zapsat hodnotu do konfigurace hry; další seance ji načtou. Nastavení profilu se zapíšou, až hra příště uloží profil",
     "tip_replace": "Nahradit - zapsat hodnotu do framework_settings.json; platí pro všechny profily, pluginy ji nebudou moci změnit",
     "tip_default": "Výchozí - použít výchozí herní hodnotu",
     "tip_restore": "Obnovit - vrátit se k hodnotě načtené z config na začátku seance",

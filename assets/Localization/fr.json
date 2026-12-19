@@ -1497,7 +1497,7 @@
     "filter_differs": "Diffère du défaut",
     "filter_saved": "Enregistré cette session",
     "tip_set": "Appliquer - appliquer le paramètre uniquement pour cette session ; à la sortie, la valeur reprend celle de config",
-    "tip_save": "Enregistrer - écrire immédiatement la valeur dans config.cfg ; les prochaines sessions la chargeront",
+    "tip_save": "Enregistrer - écrire la valeur dans la configuration du jeu ; les prochaines sessions la chargeront. Les paramètres du profil sont écrits à la prochaine sauvegarde du profil par le jeu",
     "tip_replace": "Remplacer - écrire la valeur dans framework_settings.json ; s'applique à tous les profils, les plugins ne pourront pas la modifier",
     "tip_default": "Défaut - appliquer la valeur par défaut du jeu",
     "tip_restore": "Restaurer - revenir à la valeur lue dans config au début de la session",

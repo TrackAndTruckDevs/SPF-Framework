@@ -1497,7 +1497,7 @@
     "filter_differs": "Różni się od domyślnego",
     "filter_saved": "Zapisane w sesji",
     "tip_set": "Zastosuj - zastosuj ustawienie tylko na czas sesji gry; przy wyjściu wartość wróci do wartości z config",
-    "tip_save": "Zapisz - natychmiast zapisz wartość do pliku config; kolejne sesje będą się z niego ładować",
+    "tip_save": "Zapisz - zapisz wartość w konfiguracji gry; kolejne sesje ją wczytają. Ustawienia profilu zostaną zapisane przy następnym zapisie profilu przez grę",
     "tip_replace": "Zastąp - zapisz wartość do framework_settings.json; działa na wszystkie profile, wtyczki nie będą mogły jej zmienić",
     "tip_default": "Domyślne - zastosuj domyślną wartość gry",
     "tip_restore": "Przywróć - wróć do wartości odczytanej z config na starcie sesji",

@@ -1497,7 +1497,7 @@
     "filter_differs": "Weicht vom Standard ab",
     "filter_saved": "In dieser Sitzung gespeichert",
     "tip_set": "Anwenden - Einstellung nur für diese Spielsitzung anwenden; beim Beenden wird der Wert aus config wiederhergestellt",
-    "tip_save": "Speichern - Wert sofort in config.cfg schreiben; nächste Sitzungen laden ihn",
+    "tip_save": "Speichern - Wert in die Spielkonfiguration schreiben; nächste Sitzungen laden ihn. Profileinstellungen werden geschrieben, wenn das Spiel das Profil das nächste Mal speichert",
     "tip_replace": "Ersetzen - Wert in framework_settings.json schreiben; gilt für alle Profile, Plugins können ihn nicht ändern",
     "tip_default": "Standard - Standardwert des Spiels anwenden",
     "tip_restore": "Zurücksetzen - zum beim Sitzungsstart aus config gelesenen Wert zurückkehren",

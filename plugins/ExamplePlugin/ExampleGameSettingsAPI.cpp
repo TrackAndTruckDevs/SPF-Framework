@@ -63,18 +63,23 @@ void RenderLookup(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
   ui->UI_Text((std::string("Category: ") + kCategoryNames[settings->GSet_GetCategory(s_name)]).c_str());
 }
 
-/** Session change: the player's value comes back with Restore, on unload, or on exit. */
+/**
+ * Session change: the player's value comes back with Restore, on unload, or on exit.
+ *
+ * WHY g_mph: the game switches the speed between km/h and mph at once. Not every setting has
+ * a visible effect: changing g_mirrors alone does not show the mirrors.
+ */
 void RenderChange(SPF_UI_API* ui, const SPF_GameSettings_API* settings) {
-  ui->UI_Text(("g_mirrors: " + ReadText(settings, "g_mirrors")).c_str());
-  if (!settings->GSet_CanSet(PLUGIN_NAME, "g_mirrors")) {
+  ui->UI_Text(("g_mph: " + ReadText(settings, "g_mph")).c_str());
+  if (!settings->GSet_CanSet(PLUGIN_NAME, "g_mph")) {
     ui->UI_TextDisabled("Not available: unsupported game version, or the player decided this value.");
     return;
   }
-  if (ui->UI_Button("Mirrors on", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mirrors", 1, SPF_GSET_SCOPE_SESSION);
+  if (ui->UI_Button("Use mph", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mph", 1, SPF_GSET_SCOPE_SESSION);
   ui->UI_SameLine(0, -1);
-  if (ui->UI_Button("Mirrors off", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mirrors", 0, SPF_GSET_SCOPE_SESSION);
+  if (ui->UI_Button("Use km/h", 0, 0)) settings->GSet_SetInt(PLUGIN_NAME, "g_mph", 0, SPF_GSET_SCOPE_SESSION);
   ui->UI_SameLine(0, -1);
-  if (ui->UI_Button("Restore the player's value", 0, 0)) settings->GSet_Restore(PLUGIN_NAME, "g_mirrors");
+  if (ui->UI_Button("Restore the player's value", 0, 0)) settings->GSet_Restore(PLUGIN_NAME, "g_mph");
 }
 
 void RefreshRows(const SPF_GameSettings_API* settings, double now) {

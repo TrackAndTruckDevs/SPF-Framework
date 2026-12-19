@@ -57,8 +57,8 @@ If the setting cannot be read, `GSet_GetInt` returns `false` and no warning is s
 
 ```c
 void OnGameWorldReady(void) {
-    // Applies at once. The player's value comes back when the plugin is unloaded or the game exits.
-    s_core->gameSettings->GSet_SetInt("MyPlugin", "g_mirrors", 1, SPF_GSET_SCOPE_SESSION);
+    // Shows speeds in mph. The player's value comes back when the plugin is unloaded or the game exits.
+    s_core->gameSettings->GSet_SetInt("MyPlugin", "g_mph", 1, SPF_GSET_SCOPE_SESSION);
 }
 ```
 
@@ -79,7 +79,12 @@ The player always has priority over plugins.
 - **Several plugins:** the last value applies. When that plugin is unloaded, the value of the other one comes back. The conflict is written to the log and marked in the Game Settings window, where the player can settle it with Override.
 - **When:** change settings from `OnGameWorldReady` on. Loading a profile replaces the values set earlier.
 - **Not supported:** settings from `controls.sii`, and read-only settings.
-- **Effect:** a change goes through the game's own setter, like the `uset` console command. Some options, such as graphics ones, may still need a restart.
+- **Effect:** a change goes through the game's own setter, like the `uset` console command. The value changes at once, but it only has an effect when the game reads it again:
+    - _At once:_ `g_mph` switches the displayed speed between km/h and mph.
+    - _Not by itself:_ `g_mirrors` does not show the on-screen mirrors by itself. On ETS2, the game replaces it with the value of `g_mirrors_visibility_setup` when the view changes. F2 writes both and refreshes the display.
+    - _At startup:_ some options, such as graphics ones, may need a restart.
+
+    Check in game that a setting has the effect you expect: a setter returning `true` only means that the value was stored.
 
 ## Key Concepts
 
@@ -205,7 +210,7 @@ Tells whether this plugin can currently change the setting. `false` if it is abs
 ### `bool GSet_SetFloat(const char* pluginName, const char* name, float value, SPF_GSet_Scope scope)`
 ### `bool GSet_SetString(const char* pluginName, const char* name, const char* value, SPF_GSet_Scope scope)`
 
-Changes a setting, at once. Returns `false` if the change was refused (see `GSet_CanSet`), if the value does not suit the type of the setting, or, with `SPF_GSET_SCOPE_CONFIG`, if the game does not save this setting. The value is not checked against the range allowed by the Options menu.
+Changes the value of a setting at once; see _Effect_ above for when the game uses it. Returns `false` if the change was refused (see `GSet_CanSet`), if the value does not suit the type of the setting, or, with `SPF_GSET_SCOPE_CONFIG`, if the game does not save this setting. The value is not checked against the range allowed by the Options menu.
 
 ---
 

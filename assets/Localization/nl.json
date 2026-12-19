@@ -1497,7 +1497,7 @@
     "filter_differs": "Wijkt af van standaard",
     "filter_saved": "Opgeslagen in deze sessie",
     "tip_set": "Toepassen - pas de instelling alleen toe op deze gamesessie; bij afsluiten keert de waarde uit config terug",
-    "tip_save": "Opslaan - schrijf de waarde direct naar config.cfg; volgende sessies laden deze",
+    "tip_save": "Opslaan - schrijf de waarde naar de configuratie van het spel; volgende sessies laden deze. Profielinstellingen worden geschreven zodra het spel het profiel weer opslaat",
     "tip_replace": "Vervangen - schrijf de waarde naar framework_settings.json; geldt voor alle profielen, plugins kunnen dit niet wijzigen",
     "tip_default": "Standaard - pas de standaardwaarde van het spel toe",
     "tip_restore": "Herstellen - keer terug naar de waarde die bij start uit config is gelezen",

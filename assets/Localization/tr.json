@@ -1497,7 +1497,7 @@
     "filter_differs": "Varsayılandan farklı",
     "filter_saved": "Bu oturumda kaydedildi",
     "tip_set": "Uygula - ayarı yalnızca bu oyun oturumuna uygula; çıkışta değer config'deki haline döner",
-    "tip_save": "Kaydet - değeri hemen config.cfg dosyasına yaz; sonraki oturumlar bunu yükler",
+    "tip_save": "Kaydet - değeri oyunun yapılandırmasına yaz; sonraki oturumlar bunu yükler. Profil ayarları, oyun profili bir sonraki kaydettiğinde yazılır",
     "tip_replace": "Değiştir - değeri framework_settings.json dosyasına yaz; tüm profiller için geçerlidir, eklentiler bunu değiştiremez",
     "tip_default": "Varsayılan - oyunun varsayılan değerini uygula",
     "tip_restore": "Geri al - oturum başında config'den okunan değere dön",
